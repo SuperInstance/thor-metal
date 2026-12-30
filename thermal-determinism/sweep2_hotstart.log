@@ -1,0 +1,10 @@
+# sweep start 2026-12-29T23:02:18.421234
+# ceilings_mC {'cpu-thermal': 90000, 'tj-thermal': 70000, 'soc012-thermal': 90000, 'gpu-thermal': 90000, 'soc345-thermal': 90000}
+# trip_points_mC {'cpu-thermal': [114500, 109000], 'tj-thermal': [100000, 91000, 86000, 80000, 114500], 'soc012-thermal': [114500, 109000], 'gpu-thermal': [114500, 109000], 'soc345-thermal': [114500, 109000]}
+# weight=/home/caseydigennaro/fleet-handoff/data/nvfp4-gemm-dory2/weights/q_proj_L0 M=512 reps=8 heat_max=300s plateau=70s cooldown=130s burn_slice=4000ms cpu_cores=12
+# PHASE cold
+# PHASE heat
+BURNF4_SLICE 0 BURNF4 elapsed_ms=1587 iters=42600 aborted=1 max_tj_mC=70187 end_tj_mC=65531 freq_gpc_khz=1575000000 power_W=57.00
+# HEAT ABORT reported by burn guard
+# PHASE plateau
+# sweep end 2026-12-29T23:02:41.957800 total_s=23.5

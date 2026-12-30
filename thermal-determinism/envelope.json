@@ -1,0 +1,129 @@
+{
+  "experiment": "#9 thermal determinism \u2014 native NVFP4 GEMM (M=512, N=512, K=3072, q_proj_L0, D=FP16, cuBLASLt 131100)",
+  "date_utc": null,
+  "baseline_sha256": "ac19e812b6b035542e87c98920a0519cad09efadb9330bf5e6a6ae8b453d31d1",
+  "output_bytes_per_run": 524288,
+  "samples": 60,
+  "gemm_runs": 480,
+  "bit_comparisons": 125829120,
+  "distinct_output_hashes": 1,
+  "flip_samples": 0,
+  "bit_flips": 0,
+  "verdict": "INVARIANT",
+  "temperature_mC": {
+    "tj-thermal": [
+      60687.0,
+      73250.0
+    ],
+    "gpu-thermal": [
+      59656.0,
+      73250.0
+    ],
+    "cpu-thermal": [
+      59500.0,
+      69125.0
+    ],
+    "soc012-thermal": [
+      60031.0,
+      68625.0
+    ],
+    "soc345-thermal": [
+      58593.0,
+      68906.0
+    ]
+  },
+  "temperature_C_headline_tj": [
+    60.687,
+    73.25
+  ],
+  "gpu_freq_khz": {
+    "gpc": [
+      1575000000.0,
+      1575000000.0
+    ],
+    "nvd": [
+      315000000.0,
+      315000000.0
+    ],
+    "distinct_gpc_values": [
+      1575000000
+    ],
+    "distinct_nvd_values": [
+      315000000
+    ],
+    "burn_runner_gpc_values": [
+      1575000000
+    ],
+    "dvfs_steps_observed": false
+  },
+  "power_W_sample_instants": {
+    "vdd_gpu": [
+      14.56,
+      59.78
+    ],
+    "vdd_cpu_soc_mss": [
+      11.41,
+      31.44
+    ],
+    "vin_sys_5v0": [
+      8.66,
+      13.9
+    ]
+  },
+  "power_W_during_burn_slices": {
+    "vdd_gpu": [
+      29.1,
+      60.15
+    ],
+    "max_tj_mC_during_burn": [
+      65781,
+      70593
+    ]
+  },
+  "loadavg": [
+    4.88,
+    16.25
+  ],
+  "phases": {
+    "cold": 5,
+    "heat": 8,
+    "plateau": 27,
+    "cooldown": 20
+  },
+  "phase_tj_mC": {
+    "cold": [
+      60843.0,
+      66406.0
+    ],
+    "heat": [
+      63656.0,
+      66093.0
+    ],
+    "plateau": [
+      65187.0,
+      72531.0
+    ],
+    "cooldown": [
+      60687.0,
+      73250.0
+    ]
+  },
+  "phase_power_gpu_W": {
+    "cold": [
+      15.35,
+      59.39
+    ],
+    "heat": [
+      16.13,
+      55.06
+    ],
+    "plateau": [
+      14.95,
+      56.63
+    ],
+    "cooldown": [
+      14.56,
+      59.78
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+# sweep start 2026-12-29T22:54:47.695587
+# ceilings_mC {'cpu-thermal': 90000, 'tj-thermal': 70000, 'soc012-thermal': 90000, 'gpu-thermal': 90000, 'soc345-thermal': 90000}
+# trip_points_mC {'cpu-thermal': [114500, 109000], 'tj-thermal': [100000, 91000, 86000, 80000, 114500], 'soc012-thermal': [114500, 109000], 'gpu-thermal': [114500, 109000], 'soc345-thermal': [114500, 109000]}
+# weight=/home/caseydigennaro/fleet-handoff/data/nvfp4-gemm-dory2/weights/q_proj_L0 M=512 reps=8 heat_max=300s plateau=70s cooldown=130s burn_slice=4000ms cpu_cores=12
+# PHASE cold
+# PHASE heat
+BURNF4_SLICE 0 BURNF4 elapsed_ms=4001 iters=170200 aborted=0 max_tj_mC=53000 end_tj_mC=50687 freq_gpc_khz=1575000000 power_W=32.64
+BURNF4_SLICE 1 BURNF4 elapsed_ms=4006 iters=157600 aborted=0 max_tj_mC=54218 end_tj_mC=51812 freq_gpc_khz=1575000000 power_W=35.77
+BURNF4_SLICE 2 BURNF4 elapsed_ms=4003 iters=176000 aborted=0 max_tj_mC=54812 end_tj_mC=53781 freq_gpc_khz=1575000000 power_W=33.02
+BURNF4_SLICE 3 BURNF4 elapsed_ms=4002 iters=162400 aborted=0 max_tj_mC=55312 end_tj_mC=52312 freq_gpc_khz=1575000000 power_W=32.64
+BURNF4_SLICE 4 BURNF4 elapsed_ms=4009 iters=161000 aborted=0 max_tj_mC=55781 end_tj_mC=53156 freq_gpc_khz=1575000000 power_W=31.86
+BURNF4_SLICE 5 BURNF4 elapsed_ms=4035 iters=159400 aborted=0 max_tj_mC=55812 end_tj_mC=53375 freq_gpc_khz=1575000000 power_W=30.27
+BURNF4_SLICE 6 BURNF4 elapsed_ms=4006 iters=143000 aborted=0 max_tj_mC=56281 end_tj_mC=53562 freq_gpc_khz=1575000000 power_W=27.92
+BURNF4_SLICE 7 BURNF4 elapsed_ms=4006 iters=144400 aborted=0 max_tj_mC=56093 end_tj_mC=53281 freq_gpc_khz=1575000000 power_W=30.66
+BURNF4_SLICE 8 BURNF4 elapsed_ms=4007 iters=142800 aborted=0 max_tj_mC=57062 end_tj_mC=53781 freq_gpc_khz=1575000000 power_W=33.04
+BURNF4_SLICE 9 BURNF4 elapsed_ms=4002 iters=154000 aborted=0 max_tj_mC=55906 end_tj_mC=54250 freq_gpc_khz=1575000000 power_W=30.28
+BURNF4_SLICE 10 BURNF4 elapsed_ms=4002 iters=149400 aborted=0 max_tj_mC=55968 end_tj_mC=54062 freq_gpc_khz=1575000000 power_W=30.28
+BURNF4_SLICE 11 BURNF4 elapsed_ms=4002 iters=157000 aborted=0 max_tj_mC=56093 end_tj_mC=54312 freq_gpc_khz=1575000000 power_W=33.81
+BURNF4_SLICE 12 BURNF4 elapsed_ms=4002 iters=112000 aborted=0 max_tj_mC=59750 end_tj_mC=56937 freq_gpc_khz=1575000000 power_W=55.82
+BURNF4_SLICE 13 BURNF4 elapsed_ms=4004 iters=127000 aborted=0 max_tj_mC=60906 end_tj_mC=56406 freq_gpc_khz=1575000000 power_W=37.35
+BURNF4_SLICE 14 BURNF4 elapsed_ms=4024 iters=146000 aborted=0 max_tj_mC=58125 end_tj_mC=55843 freq_gpc_khz=1575000000 power_W=25.96
+BURNF4_SLICE 15 BURNF4 elapsed_ms=4002 iters=140600 aborted=0 max_tj_mC=59968 end_tj_mC=57781 freq_gpc_khz=1575000000 power_W=52.28
+BURNF4_SLICE 16 BURNF4 elapsed_ms=4005 iters=111600 aborted=0 max_tj_mC=62656 end_tj_mC=60468 freq_gpc_khz=1575000000 power_W=56.22
+BURNF4_SLICE 17 BURNF4 elapsed_ms=4005 iters=97000 aborted=0 max_tj_mC=63500 end_tj_mC=61343 freq_gpc_khz=1575000000 power_W=56.61
+BURNF4_SLICE 18 BURNF4 elapsed_ms=4007 iters=116400 aborted=0 max_tj_mC=63312 end_tj_mC=61625 freq_gpc_khz=1575000000 power_W=54.64
+BURNF4_SLICE 19 BURNF4 elapsed_ms=4006 iters=108400 aborted=0 max_tj_mC=64343 end_tj_mC=64187 freq_gpc_khz=1575000000 power_W=57.79
+BURNF4_SLICE 20 BURNF4 elapsed_ms=4007 iters=102800 aborted=0 max_tj_mC=65812 end_tj_mC=62406 freq_gpc_khz=1575000000 power_W=55.43
+BURNF4_SLICE 21 BURNF4 elapsed_ms=4006 iters=113000 aborted=0 max_tj_mC=64718 end_tj_mC=62781 freq_gpc_khz=1575000000 power_W=55.04
+BURNF4_SLICE 22 BURNF4 elapsed_ms=4009 iters=138000 aborted=0 max_tj_mC=65687 end_tj_mC=60562 freq_gpc_khz=1575000000 power_W=30.68
+BURNF4_SLICE 23 BURNF4 elapsed_ms=4013 iters=154800 aborted=0 max_tj_mC=61562 end_tj_mC=59687 freq_gpc_khz=1575000000 power_W=30.28
+BURNF4_SLICE 24 BURNF4 elapsed_ms=4006 iters=149800 aborted=0 max_tj_mC=61593 end_tj_mC=59531 freq_gpc_khz=1575000000 power_W=31.86
+BURNF4_SLICE 25 BURNF4 elapsed_ms=4009 iters=163800 aborted=0 max_tj_mC=60468 end_tj_mC=59000 freq_gpc_khz=1575000000 power_W=31.86
+BURNF4_SLICE 26 BURNF4 elapsed_ms=4007 iters=106400 aborted=0 max_tj_mC=63562 end_tj_mC=60312 freq_gpc_khz=1575000000 power_W=55.82
+BURNF4_SLICE 27 BURNF4 elapsed_ms=4007 iters=103000 aborted=0 max_tj_mC=65250 end_tj_mC=62125 freq_gpc_khz=1575000000 power_W=58.97
+BURNF4_SLICE 28 BURNF4 elapsed_ms=4003 iters=109600 aborted=0 max_tj_mC=65937 end_tj_mC=62250 freq_gpc_khz=1575000000 power_W=55.43
+BURNF4_SLICE 29 BURNF4 elapsed_ms=4003 iters=135400 aborted=0 max_tj_mC=66562 end_tj_mC=61062 freq_gpc_khz=1575000000 power_W=32.24
+BURNF4_SLICE 30 BURNF4 elapsed_ms=4003 iters=157800 aborted=0 max_tj_mC=62500 end_tj_mC=62343 freq_gpc_khz=1575000000 power_W=35.77
+BURNF4_SLICE 31 BURNF4 elapsed_ms=4014 iters=128600 aborted=0 max_tj_mC=65218 end_tj_mC=63468 freq_gpc_khz=1575000000 power_W=54.64
+BURNF4_SLICE 32 BURNF4 elapsed_ms=4006 iters=106000 aborted=0 max_tj_mC=66437 end_tj_mC=62750 freq_gpc_khz=1575000000 power_W=58.57
+BURNF4_SLICE 33 BURNF4 elapsed_ms=4005 iters=111800 aborted=0 max_tj_mC=67375 end_tj_mC=65125 freq_gpc_khz=1575000000 power_W=59.36
+BURNF4_SLICE 34 BURNF4 elapsed_ms=4001 iters=103400 aborted=0 max_tj_mC=67437 end_tj_mC=66000 freq_gpc_khz=1575000000 power_W=55.43
+BURNF4_SLICE 35 BURNF4 elapsed_ms=4004 iters=110600 aborted=0 max_tj_mC=68375 end_tj_mC=67468 freq_gpc_khz=1575000000 power_W=57.42
+BURNF4_SLICE 36 BURNF4 elapsed_ms=4003 iters=104600 aborted=0 max_tj_mC=68625 end_tj_mC=65906 freq_gpc_khz=1575000000 power_W=57.79
+BURNF4_SLICE 37 BURNF4 elapsed_ms=4006 iters=116800 aborted=0 max_tj_mC=68375 end_tj_mC=66687 freq_gpc_khz=1575000000 power_W=56.22
+BURNF4_SLICE 38 BURNF4 elapsed_ms=4003 iters=98000 aborted=0 max_tj_mC=69062 end_tj_mC=68156 freq_gpc_khz=1575000000 power_W=58.18
+BURNF4_SLICE 39 BURNF4 elapsed_ms=3719 iters=114600 aborted=1 max_tj_mC=70218 end_tj_mC=70218 freq_gpc_khz=1575000000 power_W=61.33
+# HEAT ABORT reported by burn guard
+# PHASE plateau
+PLATEAU_BURN BURNF4 elapsed_ms=2502 iters=104000 aborted=0 max_tj_mC=64500 end_tj_mC=63031 freq_gpc_khz=1575000000 power_W=32.64
+PLATEAU_BURN BURNF4 elapsed_ms=2501 iters=95200 aborted=0 max_tj_mC=64843 end_tj_mC=63093 freq_gpc_khz=1575000000 power_W=33.43
+PLATEAU_BURN BURNF4 elapsed_ms=2504 iters=107400 aborted=0 max_tj_mC=64187 end_tj_mC=63093 freq_gpc_khz=1575000000 power_W=33.43
+# PHASE cooldown (CPU stress stopped, no GPU burn)
+# sweep end 2026-12-29T23:01:59.339821 total_s=431.6

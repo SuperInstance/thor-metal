@@ -1,0 +1,186 @@
+{
+  "certificate": "THERMAL_DETERMINISM_ENVELOPE",
+  "experiment": "#9 thermal determinism - native NVFP4 GEMM",
+  "workload": {
+    "gemm": "cuBLASLt 131100, A/B NVFP4 (E2M1 + UE4M3 block scales), D FP16, compute 32F, TN",
+    "weight": "q_proj_L0 N=512 K=3072 (Dory2.0-4B-NVFP4, global_scale 1.031785e-04)",
+    "M": 512,
+    "fixed_inputs": "srand(1234) U(-1,1), NVFP4-quantized with same codec; one fixed M=512 prefix",
+    "output_bytes": 524288,
+    "output_sha256_baseline": "ac19e812b6b035542e87c98920a0519cad09efadb9330bf5e6a6ae8b453d31d1"
+  },
+  "verdict": "INVARIANT",
+  "bit_flips": 0,
+  "samples": 143,
+  "gemm_runs": 1144,
+  "bit_comparisons": 299892736,
+  "distinct_output_hashes": 1,
+  "envelope_measured": {
+    "T_tj_C": [
+      45.062,
+      73.25
+    ],
+    "T_gpu_zone_C": [
+      45.0,
+      73.25
+    ],
+    "T_cpu_zone_C": [
+      44.687,
+      69.125
+    ],
+    "T_soc012_C": [
+      60.031,
+      68.625
+    ],
+    "T_soc345_C": [
+      58.593,
+      68.906
+    ],
+    "freq_gpc_khz": [
+      1575000000,
+      1575000000
+    ],
+    "freq_nvd_khz": [
+      315000000,
+      315000000
+    ],
+    "dvfs_steps_observed": false,
+    "VDD_GPU_W_sample": [
+      13.38,
+      59.78
+    ],
+    "VDD_GPU_W_during_burn": [
+      25.96,
+      61.33
+    ],
+    "VDD_CPU_SOC_MSS_W_sample": [
+      9.84,
+      31.46
+    ],
+    "VIN_SYS_5V0_W_sample": [
+      8.04,
+      13.9
+    ],
+    "loadavg_1min": [
+      4.88,
+      18.49
+    ],
+    "max_tj_during_burn_slices_C": [
+      53.0,
+      70.593
+    ]
+  },
+  "safety": {
+    "heating_ceiling_tj_C": 70.0,
+    "hard_max_any_zone_C": 90.0,
+    "trip_points_mC": {
+      "tj-thermal": [
+        80000,
+        86000,
+        91000,
+        100000,
+        114500
+      ],
+      "gpu-thermal": [
+        109000,
+        114500
+      ],
+      "cpu-thermal": [
+        109000,
+        114500
+      ],
+      "soc012-thermal": [
+        109000,
+        114500
+      ],
+      "soc345-thermal": [
+        109000,
+        114500
+      ]
+    },
+    "our_burn_guard_aborts": 2,
+    "note": "ceiling = min(90 C, min_trip - 10 C) per zone; tj-thermal min trip 80 C => 70 C heating ceiling. Sweep 3 posted 72.5-73.25 C only while our heater was OFF (another lane's GPU burn); still 6.75 C below the 80 C trip and below 90 C."
+  },
+  "sweeps": {
+    "sweep1_2254": {
+      "csv": "sweep1_full.csv",
+      "log": "sweep1.log",
+      "samples": 83,
+      "runs": 664,
+      "T_tj_C": [
+        45.062,
+        69.75
+      ],
+      "VDD_GPU_W": [
+        13.38,
+        57.81
+      ],
+      "loadavg": [
+        5.52,
+        18.49
+      ],
+      "phases": {
+        "cold": 5,
+        "heat": 39,
+        "plateau": 23,
+        "cooldown": 16
+      },
+      "note": "full cold(45.06 C)->heat->plateau->cooldown; temperature columns recovered from the runner stdout capture (sweep1_stdout.txt) because the first CSV header had a key mismatch (values verified row-for-row against phase+sha256)."
+    },
+    "sweep3_2306": {
+      "csv": "sweep.csv",
+      "log": "sweep.log",
+      "samples": 60,
+      "runs": 480,
+      "T_tj_C": [
+        60.687,
+        73.25
+      ],
+      "VDD_GPU_W": [
+        14.56,
+        59.78
+      ],
+      "loadavg": [
+        4.88,
+        16.25
+      ],
+      "phases": {
+        "cold": 5,
+        "heat": 8,
+        "plateau": 27,
+        "cooldown": 20
+      },
+      "note": "sweep started hot (~60-66 C cold) because another lane was burning the GPU; our heat guard aborted at tj 70.59 C; plateau/cooldown recorded under continued external GPU contention."
+    }
+  },
+  "phase_breakdown": {
+    "cold": {
+      "samples": 10,
+      "T_tj_C": [
+        45.062,
+        66.406
+      ]
+    },
+    "heat": {
+      "samples": 47,
+      "T_tj_C": [
+        50.156,
+        67.218
+      ]
+    },
+    "plateau": {
+      "samples": 50,
+      "T_tj_C": [
+        62.312,
+        72.531
+      ]
+    },
+    "cooldown": {
+      "samples": 36,
+      "T_tj_C": [
+        58.093,
+        73.25
+      ]
+    }
+  }
+}

@@ -1,0 +1,141 @@
+<task_output status="succeeded">
+<task_output_cursor next_offset="16376" truncated="false" />
+<bash_status>Command exited with code 0</bash_status>
+# sweep start 2026-12-29T22:54:47.695587
+# ceilings_mC {'cpu-thermal': 90000, 'tj-thermal': 70000, 'soc012-thermal': 90000, 'gpu-thermal': 90000, 'soc345-thermal': 90000}
+# trip_points_mC {'cpu-thermal': [114500, 109000], 'tj-thermal': [100000, 91000, 86000, 80000, 114500], 'soc012-thermal': [114500, 109000], 'gpu-thermal': [114500, 109000], 'soc345-thermal': [114500, 109000]}
+# weight=/home/caseydigennaro/fleet-handoff/data/nvfp4-gemm-dory2/weights/q_proj_L0 M=512 reps=8 heat_max=300s plateau=70s cooldown=130s burn_slice=4000ms cpu_cores=12
+# PHASE cold
+[cold] tj=45468 gpu=45156 cpu=45468 f=1575000000 Pgpu=14.16W Pcpusoc=11.80W load=6.83 sha=ac19e812b6b0 diff=0 distH=1
+[cold] tj=45062 gpu=45062 cpu=44687 f=1575000000 Pgpu=13.38W Pcpusoc=9.84W load=6.83 sha=ac19e812b6b0 diff=0 distH=1
+[cold] tj=46500 gpu=45843 cpu=46500 f=1575000000 Pgpu=14.95W Pcpusoc=13.77W load=6.68 sha=ac19e812b6b0 diff=0 distH=1
+[cold] tj=45875 gpu=45000 cpu=45875 f=1575000000 Pgpu=13.38W Pcpusoc=11.02W load=6.68 sha=ac19e812b6b0 diff=0 distH=1
+[cold] tj=45968 gpu=45031 cpu=46000 f=1575000000 Pgpu=14.95W Pcpusoc=13.77W load=6.39 sha=ac19e812b6b0 diff=0 distH=1
+# PHASE heat
+BURNF4_SLICE 0 BURNF4 elapsed_ms=4001 iters=170200 aborted=0 max_tj_mC=53000 end_tj_mC=50687 freq_gpc_khz=1575000000 power_W=32.64
+[heat] tj=50156 gpu=47656 cpu=50156 f=1575000000 Pgpu=19.66W Pcpusoc=29.10W load=7.56 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 1 BURNF4 elapsed_ms=4006 iters=157600 aborted=0 max_tj_mC=54218 end_tj_mC=51812 freq_gpc_khz=1575000000 power_W=35.77
+[heat] tj=51187 gpu=47593 cpu=51187 f=1575000000 Pgpu=16.52W Pcpusoc=28.32W load=8.47 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 2 BURNF4 elapsed_ms=4003 iters=176000 aborted=0 max_tj_mC=54812 end_tj_mC=53781 freq_gpc_khz=1575000000 power_W=33.02
+[heat] tj=51593 gpu=48375 cpu=51593 f=1575000000 Pgpu=18.88W Pcpusoc=28.32W load=9.16 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 3 BURNF4 elapsed_ms=4002 iters=162400 aborted=0 max_tj_mC=55312 end_tj_mC=52312 freq_gpc_khz=1575000000 power_W=32.64
+[heat] tj=51906 gpu=49406 cpu=51906 f=1575000000 Pgpu=19.28W Pcpusoc=27.92W load=9.86 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 4 BURNF4 elapsed_ms=4009 iters=161000 aborted=0 max_tj_mC=55781 end_tj_mC=53156 freq_gpc_khz=1575000000 power_W=31.86
+[heat] tj=52187 gpu=49187 cpu=52187 f=1575000000 Pgpu=19.67W Pcpusoc=27.53W load=10.44 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 5 BURNF4 elapsed_ms=4035 iters=159400 aborted=0 max_tj_mC=55812 end_tj_mC=53375 freq_gpc_khz=1575000000 power_W=30.27
+[heat] tj=52812 gpu=49531 cpu=52812 f=1575000000 Pgpu=16.92W Pcpusoc=29.10W load=11.04 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 6 BURNF4 elapsed_ms=4006 iters=143000 aborted=0 max_tj_mC=56281 end_tj_mC=53562 freq_gpc_khz=1575000000 power_W=27.92
+[heat] tj=53750 gpu=49750 cpu=53437 f=1575000000 Pgpu=16.92W Pcpusoc=28.71W load=12.16 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 7 BURNF4 elapsed_ms=4006 iters=144400 aborted=0 max_tj_mC=56093 end_tj_mC=53281 freq_gpc_khz=1575000000 power_W=30.66
+[heat] tj=53218 gpu=50343 cpu=53218 f=1575000000 Pgpu=18.48W Pcpusoc=28.71W load=12.71 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 8 BURNF4 elapsed_ms=4007 iters=142800 aborted=0 max_tj_mC=57062 end_tj_mC=53781 freq_gpc_khz=1575000000 power_W=33.04
+[heat] tj=53093 gpu=50031 cpu=53093 f=1575000000 Pgpu=17.31W Pcpusoc=27.92W load=13.21 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 9 BURNF4 elapsed_ms=4002 iters=154000 aborted=0 max_tj_mC=55906 end_tj_mC=54250 freq_gpc_khz=1575000000 power_W=30.28
+[heat] tj=53500 gpu=50250 cpu=53500 f=1575000000 Pgpu=17.70W Pcpusoc=28.71W load=13.60 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 10 BURNF4 elapsed_ms=4002 iters=149400 aborted=0 max_tj_mC=55968 end_tj_mC=54062 freq_gpc_khz=1575000000 power_W=30.28
+[heat] tj=53718 gpu=50406 cpu=53718 f=1575000000 Pgpu=18.10W Pcpusoc=27.92W load=13.95 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 11 BURNF4 elapsed_ms=4002 iters=157000 aborted=0 max_tj_mC=56093 end_tj_mC=54312 freq_gpc_khz=1575000000 power_W=33.81
+[heat] tj=54031 gpu=50562 cpu=54062 f=1575000000 Pgpu=16.92W Pcpusoc=29.50W load=14.35 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 12 BURNF4 elapsed_ms=4002 iters=112000 aborted=0 max_tj_mC=59750 end_tj_mC=56937 freq_gpc_khz=1575000000 power_W=55.82
+[heat] tj=58000 gpu=58000 cpu=55406 f=1575000000 Pgpu=52.31W Pcpusoc=26.72W load=14.81 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 13 BURNF4 elapsed_ms=4004 iters=127000 aborted=0 max_tj_mC=60906 end_tj_mC=56406 freq_gpc_khz=1575000000 power_W=37.35
+[heat] tj=56187 gpu=53250 cpu=56156 f=1575000000 Pgpu=22.02W Pcpusoc=31.46W load=15.22 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 14 BURNF4 elapsed_ms=4024 iters=146000 aborted=0 max_tj_mC=58125 end_tj_mC=55843 freq_gpc_khz=1575000000 power_W=25.96
+[heat] tj=55468 gpu=53250 cpu=55468 f=1575000000 Pgpu=18.89W Pcpusoc=31.07W load=15.44 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 15 BURNF4 elapsed_ms=4002 iters=140600 aborted=0 max_tj_mC=59968 end_tj_mC=57781 freq_gpc_khz=1575000000 power_W=52.28
+[heat] tj=56406 gpu=56312 cpu=56406 f=1575000000 Pgpu=50.73W Pcpusoc=30.65W load=16.37 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 16 BURNF4 elapsed_ms=4005 iters=111600 aborted=0 max_tj_mC=62656 end_tj_mC=60468 freq_gpc_khz=1575000000 power_W=56.22
+[heat] tj=59156 gpu=57812 cpu=57562 f=1575000000 Pgpu=54.67W Pcpusoc=29.46W load=16.58 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 17 BURNF4 elapsed_ms=4005 iters=97000 aborted=0 max_tj_mC=63500 end_tj_mC=61343 freq_gpc_khz=1575000000 power_W=56.61
+[heat] tj=58562 gpu=60843 cpu=58687 f=1575000000 Pgpu=49.95W Pcpusoc=30.25W load=16.62 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 18 BURNF4 elapsed_ms=4007 iters=116400 aborted=0 max_tj_mC=63312 end_tj_mC=61625 freq_gpc_khz=1575000000 power_W=54.64
+[heat] tj=61312 gpu=61312 cpu=59125 f=1575000000 Pgpu=50.34W Pcpusoc=29.86W load=17.13 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 19 BURNF4 elapsed_ms=4006 iters=108400 aborted=0 max_tj_mC=64343 end_tj_mC=64187 freq_gpc_khz=1575000000 power_W=57.79
+[heat] tj=63687 gpu=63687 cpu=60375 f=1575000000 Pgpu=56.24W Pcpusoc=31.03W load=17.20 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 20 BURNF4 elapsed_ms=4007 iters=102800 aborted=0 max_tj_mC=65812 end_tj_mC=62406 freq_gpc_khz=1575000000 power_W=55.43
+[heat] tj=61125 gpu=61125 cpu=60406 f=1575000000 Pgpu=49.53W Pcpusoc=30.26W load=17.34 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 21 BURNF4 elapsed_ms=4006 iters=113000 aborted=0 max_tj_mC=64718 end_tj_mC=62781 freq_gpc_khz=1575000000 power_W=55.04
+[heat] tj=61562 gpu=61562 cpu=60031 f=1575000000 Pgpu=50.73W Pcpusoc=29.08W load=17.40 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 22 BURNF4 elapsed_ms=4009 iters=138000 aborted=0 max_tj_mC=65687 end_tj_mC=60562 freq_gpc_khz=1575000000 power_W=30.68
+[heat] tj=59656 gpu=56906 cpu=59656 f=1575000000 Pgpu=19.67W Pcpusoc=28.71W load=17.68 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 23 BURNF4 elapsed_ms=4013 iters=154800 aborted=0 max_tj_mC=61562 end_tj_mC=59687 freq_gpc_khz=1575000000 power_W=30.28
+[heat] tj=59375 gpu=56156 cpu=59406 f=1575000000 Pgpu=18.10W Pcpusoc=28.32W load=17.63 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 24 BURNF4 elapsed_ms=4006 iters=149800 aborted=0 max_tj_mC=61593 end_tj_mC=59531 freq_gpc_khz=1575000000 power_W=31.86
+[heat] tj=58812 gpu=55625 cpu=58812 f=1575000000 Pgpu=17.31W Pcpusoc=29.50W load=17.74 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 25 BURNF4 elapsed_ms=4009 iters=163800 aborted=0 max_tj_mC=60468 end_tj_mC=59000 freq_gpc_khz=1575000000 power_W=31.86
+[heat] tj=58750 gpu=55437 cpu=58750 f=1575000000 Pgpu=19.27W Pcpusoc=30.68W load=17.84 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 26 BURNF4 elapsed_ms=4007 iters=106400 aborted=0 max_tj_mC=63562 end_tj_mC=60312 freq_gpc_khz=1575000000 power_W=55.82
+[heat] tj=61625 gpu=61625 cpu=58875 f=1575000000 Pgpu=51.91W Pcpusoc=26.33W load=17.85 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 27 BURNF4 elapsed_ms=4007 iters=103000 aborted=0 max_tj_mC=65250 end_tj_mC=62125 freq_gpc_khz=1575000000 power_W=58.97
+[heat] tj=60687 gpu=60156 cpu=60687 f=1575000000 Pgpu=54.27W Pcpusoc=26.71W load=18.11 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 28 BURNF4 elapsed_ms=4003 iters=109600 aborted=0 max_tj_mC=65937 end_tj_mC=62250 freq_gpc_khz=1575000000 power_W=55.43
+[heat] tj=64125 gpu=64125 cpu=61125 f=1575000000 Pgpu=53.49W Pcpusoc=26.72W load=17.70 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 29 BURNF4 elapsed_ms=4003 iters=135400 aborted=0 max_tj_mC=66562 end_tj_mC=61062 freq_gpc_khz=1575000000 power_W=32.24
+[heat] tj=60906 gpu=57625 cpu=60906 f=1575000000 Pgpu=18.49W Pcpusoc=29.10W load=17.56 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 30 BURNF4 elapsed_ms=4003 iters=157800 aborted=0 max_tj_mC=62500 end_tj_mC=62343 freq_gpc_khz=1575000000 power_W=35.77
+[heat] tj=61937 gpu=56906 cpu=59875 f=1575000000 Pgpu=17.31W Pcpusoc=29.89W load=17.76 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 31 BURNF4 elapsed_ms=4014 iters=128600 aborted=0 max_tj_mC=65218 end_tj_mC=63468 freq_gpc_khz=1575000000 power_W=54.64
+[heat] tj=60812 gpu=60468 cpu=60812 f=1575000000 Pgpu=50.34W Pcpusoc=29.47W load=18.03 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 32 BURNF4 elapsed_ms=4006 iters=106000 aborted=0 max_tj_mC=66437 end_tj_mC=62750 freq_gpc_khz=1575000000 power_W=58.57
+[heat] tj=64750 gpu=64750 cpu=62093 f=1575000000 Pgpu=55.45W Pcpusoc=29.85W load=18.19 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 33 BURNF4 elapsed_ms=4005 iters=111800 aborted=0 max_tj_mC=67375 end_tj_mC=65125 freq_gpc_khz=1575000000 power_W=59.36
+[heat] tj=64843 gpu=64562 cpu=62687 f=1575000000 Pgpu=50.71W Pcpusoc=30.65W load=18.01 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 34 BURNF4 elapsed_ms=4001 iters=103400 aborted=0 max_tj_mC=67437 end_tj_mC=66000 freq_gpc_khz=1575000000 power_W=55.43
+[heat] tj=63968 gpu=63968 cpu=63000 f=1575000000 Pgpu=51.11W Pcpusoc=29.86W load=18.49 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 35 BURNF4 elapsed_ms=4004 iters=110600 aborted=0 max_tj_mC=68375 end_tj_mC=67468 freq_gpc_khz=1575000000 power_W=57.42
+[heat] tj=66843 gpu=66843 cpu=63562 f=1575000000 Pgpu=57.42W Pcpusoc=31.42W load=18.29 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 36 BURNF4 elapsed_ms=4003 iters=104600 aborted=0 max_tj_mC=68625 end_tj_mC=65906 freq_gpc_khz=1575000000 power_W=57.79
+[heat] tj=66718 gpu=66718 cpu=63906 f=1575000000 Pgpu=50.71W Pcpusoc=29.86W load=18.43 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 37 BURNF4 elapsed_ms=4006 iters=116800 aborted=0 max_tj_mC=68375 end_tj_mC=66687 freq_gpc_khz=1575000000 power_W=56.22
+[heat] tj=64687 gpu=64687 cpu=63906 f=1575000000 Pgpu=51.89W Pcpusoc=29.47W load=18.15 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 38 BURNF4 elapsed_ms=4003 iters=98000 aborted=0 max_tj_mC=69062 end_tj_mC=68156 freq_gpc_khz=1575000000 power_W=58.18
+[heat] tj=67218 gpu=67218 cpu=64562 f=1575000000 Pgpu=56.24W Pcpusoc=29.85W load=18.06 sha=ac19e812b6b0 diff=0 distH=1
+BURNF4_SLICE 39 BURNF4 elapsed_ms=3719 iters=114600 aborted=1 max_tj_mC=70218 end_tj_mC=70218 freq_gpc_khz=1575000000 power_W=61.33
+# HEAT ABORT reported by burn guard
+# PHASE plateau
+[plateau] tj=67625 gpu=67625 cpu=64781 f=1575000000 Pgpu=51.89W Pcpusoc=29.47W load=17.90 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=67437 gpu=67437 cpu=64875 f=1575000000 Pgpu=50.34W Pcpusoc=30.26W load=17.90 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=66968 gpu=66968 cpu=64562 f=1575000000 Pgpu=51.11W Pcpusoc=30.26W load=17.90 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=66937 gpu=67687 cpu=64937 f=1575000000 Pgpu=51.91W Pcpusoc=29.47W load=17.91 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=68031 gpu=68031 cpu=65125 f=1575000000 Pgpu=53.49W Pcpusoc=30.25W load=17.91 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=69031 gpu=68781 cpu=65312 f=1575000000 Pgpu=57.03W Pcpusoc=30.25W load=17.84 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=65281 gpu=65281 cpu=65281 f=1575000000 Pgpu=51.11W Pcpusoc=29.86W load=17.84 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=67125 gpu=67593 cpu=65250 f=1575000000 Pgpu=50.71W Pcpusoc=29.86W load=17.85 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=67500 gpu=67500 cpu=65593 f=1575000000 Pgpu=54.27W Pcpusoc=30.64W load=17.85 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=68468 gpu=68468 cpu=65812 f=1575000000 Pgpu=56.63W Pcpusoc=30.64W load=17.78 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=68906 gpu=68906 cpu=65500 f=1575000000 Pgpu=56.22W Pcpusoc=29.46W load=17.78 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=65687 gpu=65687 cpu=65562 f=1575000000 Pgpu=51.11W Pcpusoc=29.47W load=17.56 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=65125 gpu=62062 cpu=65125 f=1575000000 Pgpu=17.31W Pcpusoc=30.28W load=17.56 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=64125 gpu=60937 cpu=64125 f=1575000000 Pgpu=15.34W Pcpusoc=27.93W load=17.44 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=63531 gpu=60437 cpu=63531 f=1575000000 Pgpu=14.95W Pcpusoc=28.72W load=17.44 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=62937 gpu=59968 cpu=63062 f=1575000000 Pgpu=17.31W Pcpusoc=30.28W load=17.40 sha=ac19e812b6b0 diff=0 distH=1
+PLATEAU_BURN BURNF4 elapsed_ms=2502 iters=104000 aborted=0 max_tj_mC=64500 end_tj_mC=63031 freq_gpc_khz=1575000000 power_W=32.64
+[plateau] tj=63062 gpu=59718 cpu=63000 f=1575000000 Pgpu=20.07W Pcpusoc=30.28W load=17.37 sha=ac19e812b6b0 diff=0 distH=1
+PLATEAU_BURN BURNF4 elapsed_ms=2501 iters=95200 aborted=0 max_tj_mC=64843 end_tj_mC=63093 freq_gpc_khz=1575000000 power_W=33.43
+[plateau] tj=62656 gpu=60312 cpu=62656 f=1575000000 Pgpu=19.27W Pcpusoc=31.07W load=17.50 sha=ac19e812b6b0 diff=0 distH=1
+PLATEAU_BURN BURNF4 elapsed_ms=2504 iters=107400 aborted=0 max_tj_mC=64187 end_tj_mC=63093 freq_gpc_khz=1575000000 power_W=33.43
+[plateau] tj=62312 gpu=59656 cpu=62312 f=1575000000 Pgpu=19.28W Pcpusoc=29.89W load=17.30 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=65812 gpu=65906 cpu=63312 f=1575000000 Pgpu=53.88W Pcpusoc=26.33W load=17.43 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=67968 gpu=67968 cpu=63750 f=1575000000 Pgpu=55.06W Pcpusoc=26.71W load=17.43 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=66656 gpu=66656 cpu=64531 f=1575000000 Pgpu=54.67W Pcpusoc=27.50W load=17.32 sha=ac19e812b6b0 diff=0 distH=1
+[plateau] tj=67218 gpu=67218 cpu=64468 f=1575000000 Pgpu=53.49W Pcpusoc=27.11W load=17.32 sha=ac19e812b6b0 diff=0 distH=1
+# PHASE cooldown (CPU stress stopped, no GPU burn)
+[cooldown] tj=67625 gpu=67625 cpu=61562 f=1575000000 Pgpu=57.03W Pcpusoc=15.72W load=17.21 sha=ac19e812b6b0 diff=0 distH=1
+[cooldown] tj=63875 gpu=63875 cpu=61125 f=1575000000 Pgpu=55.06W Pcpusoc=11.40W load=16.24 sha=ac19e812b6b0 diff=0 distH=1
+[cooldown] tj=59000 gpu=58562 cpu=59000 f=1575000000 Pgpu=14.17W Pcpusoc=12.20W load=14.50 sha=ac19e812b6b0 diff=0 distH=1
+[cooldown] tj=63156 gpu=63156 cpu=59625 f=1575000000 Pgpu=57.81W Pcpusoc=15.72W load=13.74 sha=ac19e812b6b0 diff=0 distH=1
+[cooldown] tj=66000 gpu=66000 cpu=60031 f=1575000000 Pgpu=57.42W Pcpusoc=12.97W load=13.12 sha=ac19e812b6b0 diff=0 distH=1
+[cooldown] tj=64406 gpu=64406 cpu=60937 f=1575000000 Pgpu=53.49W Pcpusoc=15.33W load=12.47 sha=ac19e812b6b0 diff=0 distH=1
+[cooldown] tj=66375 gpu=66375 cpu=61531 f=1575000000 Pgpu=57.81W Pcpusoc=15.33W load=11.09 sha=ac19e812b6b0 diff=0 distH=1
+[cooldown] tj=64062 gpu=64062 cpu=61125 f=1575000000 Pgpu=55.06W Pcpusoc=12.97W load=10.60 sha=ac19e812b6b0 diff=0 distH=1
+[cooldown] tj=68093 gpu=68093 cpu=61656 f=1575000000 Pgpu=57.05W Pcpusoc=14.93W load=9.92 sha=ac19e812b6b0 diff=0 distH=1
+[cooldown] tj=67343 gpu=67343 cpu=62281 f=1575000000 Pgpu=54.67W Pcpusoc=15.72W load=9.30 sha=ac19e812b6b0 diff=0 distH=1
+[cooldown] tj=64968 gpu=64968 cpu=61500 f=1575000000 Pgpu=53.88W Pcpusoc=12.97W load=8.80 sha=ac19e812b6b0 diff=0 distH=1
+[cooldown] tj=68000 gpu=68000 cpu=62125 f=1575000000 Pgpu=54.27W Pcpusoc=15.33W load=7.79 sha=ac19e812b6b0 diff=0 distH=1
+[cooldown] tj=69750 gpu=69750 cpu=63125 f=1575000000 Pgpu=57.42W Pcpusoc=15.33W load=7.20 sha=ac19e812b6b0 diff=0 distH=1
+[cooldown] tj=68062 gpu=68062 cpu=62687 f=1575000000 Pgpu=54.29W Pcpusoc=13.37W load=6.36 sha=ac19e812b6b0 diff=0 distH=1
+[cooldown] tj=58093 gpu=58093 cpu=57312 f=1575000000 Pgpu=14.56W Pcpusoc=11.41W load=5.93 sha=ac19e812b6b0 diff=0 distH=1
+[cooldown] tj=62906 gpu=62906 cpu=61250 f=1575000000 Pgpu=56.24W Pcpusoc=12.19W load=5.52 sha=ac19e812b6b0 diff=0 distH=1
+# sweep end 2026-12-29T23:01:59.339821 total_s=431.6
+
+</task_output>
