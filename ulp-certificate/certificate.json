@@ -1,0 +1,1094 @@
+{
+ "schema": "ulp-envelope-certificate/v1",
+ "experiment": "groundbreaking-experiments #3: determinism ULP certificate (DC-1/DC-2 made physical)",
+ "generated_utc": "2026-12-30T07:56:01.323566+00:00",
+ "weights": {
+  "name": "q_proj_L0",
+  "N": 512,
+  "K": 3072,
+  "global_scale": 0.00010317847773,
+  "packed_sha256": "36f24e35266896d9dd3a91435e421b2befc65b60653ec2782d025531100f31c1",
+  "sha256_source": "nvfp4-gemm-dory2/weights/manifest.json",
+  "source_checkpoint": "Dory2.0-4B-NVFP4 model-00001-of-00002.safetensors",
+  "precision": "NVFP4 (E2M1 values, UE4M3 per-16 block scales, per-tensor global_scale)"
+ },
+ "shapes": {
+  "M_swept": [
+   1,
+   128,
+   512,
+   2048
+  ],
+  "N": 512,
+  "K": 3072,
+  "layout": "TN: D(M,N) = A(M,K) x W(N,K)^T ; A row-major K-major, W (N,K) row-major",
+  "logical_gemm": "q_proj_L0 of Dory2-4B-NVFP4 (real checkpoint weights)"
+ },
+ "activations": {
+  "seed": 1234,
+  "distribution": "srand(1234) then ((float)rand()/RAND_MAX - 0.5)*2 -> U(-1,1)",
+  "bank": "one fixed 2048-row bank, prefix-reused across M so inputs are identical across batch sizes",
+  "quantization": "NVFP4 codec: E2M1 per 16-element block, UE4M3 block scale = cvt(amax/6), activation global_scale=1"
+ },
+ "precisions": {
+  "fp32": "cuBLAS cublasSgemm on dequantized FP32 operands (same codes as NVFP4), FP32 output",
+  "fp8": "cuBLASLt CUDA_R_8F_E4M3 x E4M3, compute 32F, scalar power-of-two per-tensor scales (A s=2^8, W s=2^10), FP16 and FP32 output",
+  "nvfp4": "cuBLASLt CUDA_R_4F_E2M1 x 4F_E2M1, VEC16_UE4M3 blocked scales, compute 32F, alpha=global_scale, FP16 and FP32 output"
+ },
+ "output_formats": [
+  "FP16",
+  "FP32"
+ ],
+ "anchors": {
+  "arithmetic": "CPU FP64 accumulation of the exact operands the GPU GEMM consumes (for FP8: the decoded FP8 operands; for FP32/NVFP4: the dequantized NVFP4 codes incl. global scale). Isolates GPU arithmetic + output rounding.",
+  "fp8_input": "CPU FP64 accumulation of the dequantized NVFP4-code operands (A_code, W_code). FP8 result vs this adds FP8 per-tensor input quantization.",
+  "end_to_end": "CPU FP64 accumulation of the ORIGINAL unquantized seeded FP32 activations x dequantized NVFP4 weights. Adds activation NVFP4 quantization; weight quantization is intrinsic (no unquantized checkpoint weights exist)."
+ },
+ "ulp_definition": {
+  "ulp(x)": "spacing of the OUTPUT format (FP16: 2^(e-10), FP32: 2^(e-23); subnormal spacing 2^-24 / 2^-149) at the exponent e of the FP64 anchor value x (frexp-based)",
+  "max_ulp_sig": "max ULP error over elements with |anchor| >= 1% of max|anchor| (excludes catastrophic-cancellation near-zero elements)",
+  "max_ulp": "max ULP error over ALL elements with anchor != 0 (can be huge near zero due to cancellation)",
+  "rms_ulp_sig": "RMS ULP over the significant subset"
+ },
+ "max_ulp_vs_fp64": {
+  "fp32->fp32": {
+   "arithmetic": {
+    "1": {
+     "n": 512,
+     "sig_n": 501,
+     "max_ulp": 1357.1133,
+     "max_ulp_sig": 180.8516,
+     "rms_ulp": 77.792,
+     "rms_ulp_sig": 18.2102,
+     "max_abs": 1.0289e-06,
+     "max_rel": 0.00012151,
+     "zero_refs": 0
+    },
+    "128": {
+     "n": 65536,
+     "sig_n": 62230,
+     "max_ulp": 1214320.0,
+     "max_ulp_sig": 299.5566,
+     "rms_ulp": 4762.9306,
+     "rms_ulp_sig": 12.2985,
+     "max_abs": 1.4593e-06,
+     "max_rel": 0.086596,
+     "zero_refs": 0
+    },
+    "512": {
+     "n": 262144,
+     "sig_n": 244305,
+     "max_ulp": 360081408.0,
+     "max_ulp_sig": 284.6543,
+     "rms_ulp": 703285.7007,
+     "rms_ulp_sig": 12.6789,
+     "max_abs": 2.3239e-06,
+     "max_rel": 22.298,
+     "zero_refs": 0
+    },
+    "2048": {
+     "n": 1048576,
+     "sig_n": 976460,
+     "max_ulp": 151623680.0,
+     "max_ulp_sig": 383.8667,
+     "rms_ulp": 148280.7193,
+     "rms_ulp_sig": 17.8347,
+     "max_abs": 4.8768e-06,
+     "max_rel": 9.3893,
+     "zero_refs": 0
+    }
+   },
+   "end_to_end": {
+    "1": {
+     "n": 512,
+     "sig_n": 500,
+     "max_ulp": 629265508.051,
+     "max_ulp_sig": 57811995.2258,
+     "rms_ulp": 30331440.4873,
+     "rms_ulp_sig": 6166330.4013,
+     "max_abs": 0.21865,
+     "max_rel": 51.175,
+     "zero_refs": 0
+    },
+    "128": {
+     "n": 65536,
+     "sig_n": 62140,
+     "max_ulp": 134138097696.1835,
+     "max_ulp_sig": 83899588.7593,
+     "rms_ulp": 720748108.6656,
+     "rms_ulp_sig": 4372984.9021,
+     "max_abs": 0.43938,
+     "max_rel": 12600.0,
+     "zero_refs": 0
+    },
+    "512": {
+     "n": 262144,
+     "sig_n": 244751,
+     "max_ulp": 598538069545.0515,
+     "max_ulp_sig": 53339998.8399,
+     "rms_ulp": 1267697225.2388,
+     "rms_ulp_sig": 3680013.4125,
+     "max_abs": 0.55808,
+     "max_rel": 49328.0,
+     "zero_refs": 0
+    },
+    "2048": {
+     "n": 1048576,
+     "sig_n": 979151,
+     "max_ulp": 874310109599.1016,
+     "max_ulp_sig": 63782007.4411,
+     "rms_ulp": 1412325515.9485,
+     "rms_ulp_sig": 3679855.6936,
+     "max_abs": 0.59622,
+     "max_rel": 82587.0,
+     "zero_refs": 0
+    }
+   }
+  },
+  "fp8->fp16": {
+   "arithmetic": {
+    "1": {
+     "n": 512,
+     "sig_n": 496,
+     "max_ulp": 0.5,
+     "max_ulp_sig": 0.5,
+     "rms_ulp": 0.284,
+     "rms_ulp_sig": 0.2851,
+     "max_abs": 0.00086403,
+     "max_rel": 0.00047642,
+     "zero_refs": 0
+    },
+    "128": {
+     "n": 65536,
+     "sig_n": 62193,
+     "max_ulp": 0.5,
+     "max_ulp_sig": 0.5,
+     "rms_ulp": 0.2886,
+     "rms_ulp_sig": 0.2888,
+     "max_abs": 0.001915,
+     "max_rel": 0.00048804,
+     "zero_refs": 0
+    },
+    "512": {
+     "n": 262144,
+     "sig_n": 244334,
+     "max_ulp": 0.5,
+     "max_ulp_sig": 0.5,
+     "rms_ulp": 0.2889,
+     "rms_ulp_sig": 0.289,
+     "max_abs": 0.001915,
+     "max_rel": 0.00048804,
+     "zero_refs": 1
+    },
+    "2048": {
+     "n": 1048576,
+     "sig_n": 976687,
+     "max_ulp": 0.5,
+     "max_ulp_sig": 0.5,
+     "rms_ulp": 0.2887,
+     "rms_ulp_sig": 0.2888,
+     "max_abs": 0.0019436,
+     "max_rel": 0.00048804,
+     "zero_refs": 1
+    }
+   },
+   "fp8_input": {
+    "1": {
+     "n": 512,
+     "sig_n": 501,
+     "max_ulp": 101479.654,
+     "max_ulp_sig": 2485.6426,
+     "rms_ulp": 4521.4443,
+     "rms_ulp_sig": 243.0765,
+     "max_abs": 0.11352,
+     "max_rel": 50.529,
+     "zero_refs": 0
+    },
+    "128": {
+     "n": 65536,
+     "sig_n": 62230,
+     "max_ulp": 411760.4687,
+     "max_ulp_sig": 2553.7064,
+     "rms_ulp": 3330.2283,
+     "rms_ulp_sig": 164.7383,
+     "max_abs": 0.16044,
+     "max_rel": 2566.1,
+     "zero_refs": 0
+    },
+    "512": {
+     "n": 262144,
+     "sig_n": 244305,
+     "max_ulp": 851486.7232,
+     "max_ulp_sig": 2971.8133,
+     "rms_ulp": 4450.3147,
+     "rms_ulp_sig": 139.563,
+     "max_abs": 0.18139,
+     "max_rel": 359320.0,
+     "zero_refs": 0
+    },
+    "2048": {
+     "n": 1048576,
+     "sig_n": 976460,
+     "max_ulp": 1154291.3811,
+     "max_ulp_sig": 2976.0604,
+     "rms_ulp": 5322.0419,
+     "rms_ulp_sig": 138.838,
+     "max_abs": 0.22087,
+     "max_rel": 359320.0,
+     "zero_refs": 0
+    }
+   },
+   "end_to_end": {
+    "1": {
+     "n": 512,
+     "sig_n": 500,
+     "max_ulp": 93021.0122,
+     "max_ulp_sig": 8863.6497,
+     "rms_ulp": 4385.7211,
+     "rms_ulp_sig": 852.3851,
+     "max_abs": 0.21258,
+     "max_rel": 61.972,
+     "zero_refs": 0
+    },
+    "128": {
+     "n": 65536,
+     "sig_n": 62140,
+     "max_ulp": 3674449.8319,
+     "max_ulp_sig": 9335.3316,
+     "rms_ulp": 26415.8582,
+     "rms_ulp_sig": 544.1105,
+     "max_abs": 0.50239,
+     "max_rel": 12584.0,
+     "zero_refs": 0
+    },
+    "512": {
+     "n": 262144,
+     "sig_n": 244751,
+     "max_ulp": 3674449.8319,
+     "max_ulp_sig": 5670.5859,
+     "rms_ulp": 19634.289,
+     "rms_ulp_sig": 460.3605,
+     "max_abs": 0.56299,
+     "max_rel": 34468.0,
+     "zero_refs": 0
+    },
+    "2048": {
+     "n": 1048576,
+     "sig_n": 979151,
+     "max_ulp": 4011107.8299,
+     "max_ulp_sig": 7892.1558,
+     "rms_ulp": 20893.5268,
+     "rms_ulp_sig": 459.8621,
+     "max_abs": 0.62598,
+     "max_rel": 64632.0,
+     "zero_refs": 0
+    }
+   }
+  },
+  "fp8->fp32": {
+   "arithmetic": {
+    "1": {
+     "n": 512,
+     "sig_n": 496,
+     "max_ulp": 0.0,
+     "max_ulp_sig": 0.0,
+     "rms_ulp": 0.0,
+     "rms_ulp_sig": 0.0,
+     "max_abs": 0.0,
+     "max_rel": 0.0,
+     "zero_refs": 0
+    },
+    "128": {
+     "n": 65536,
+     "sig_n": 62193,
+     "max_ulp": 0.0,
+     "max_ulp_sig": 0.0,
+     "rms_ulp": 0.0,
+     "rms_ulp_sig": 0.0,
+     "max_abs": 0.0,
+     "max_rel": 0.0,
+     "zero_refs": 0
+    },
+    "512": {
+     "n": 262144,
+     "sig_n": 244334,
+     "max_ulp": 0.0,
+     "max_ulp_sig": 0.0,
+     "rms_ulp": 0.0,
+     "rms_ulp_sig": 0.0,
+     "max_abs": 0.0,
+     "max_rel": 0.0,
+     "zero_refs": 1
+    },
+    "2048": {
+     "n": 1048576,
+     "sig_n": 976687,
+     "max_ulp": 0.0,
+     "max_ulp_sig": 0.0,
+     "rms_ulp": 0.0,
+     "rms_ulp_sig": 0.0,
+     "max_abs": 0.0,
+     "max_rel": 0.0,
+     "zero_refs": 1
+    }
+   },
+   "fp8_input": {
+    "1": {
+     "n": 512,
+     "sig_n": 501,
+     "max_ulp": 831091949.5938,
+     "max_ulp_sig": 20360335.8359,
+     "rms_ulp": 37029612.6946,
+     "rms_ulp_sig": 1991187.055,
+     "max_abs": 0.1138,
+     "max_rel": 50.515,
+     "zero_refs": 0
+    },
+    "128": {
+     "n": 65536,
+     "sig_n": 62230,
+     "max_ulp": 35984373904.0,
+     "max_ulp_sig": 20910235.0913,
+     "rms_ulp": 146497413.0165,
+     "rms_ulp_sig": 1349520.0949,
+     "max_abs": 0.16046,
+     "max_rel": 2566.1,
+     "zero_refs": 0
+    },
+    "512": {
+     "n": 262144,
+     "sig_n": 244305,
+     "max_ulp": 5802516965376.0,
+     "max_ulp_sig": 24342534.5771,
+     "rms_ulp": 11333436084.287,
+     "rms_ulp_sig": 1143294.2459,
+     "max_abs": 0.18137,
+     "max_rel": 359320.0,
+     "zero_refs": 0
+    },
+    "2048": {
+     "n": 1048576,
+     "sig_n": 976460,
+     "max_ulp": 5802516965376.0,
+     "max_ulp_sig": 24378350.5142,
+     "rms_ulp": 5674676757.3004,
+     "rms_ulp_sig": 1137361.5641,
+     "max_abs": 0.22088,
+     "max_rel": 359320.0,
+     "zero_refs": 0
+    }
+   },
+   "end_to_end": {
+    "1": {
+     "n": 512,
+     "sig_n": 500,
+     "max_ulp": 762224740.051,
+     "max_ulp_sig": 72605898.5455,
+     "rms_ulp": 35935504.5571,
+     "rms_ulp_sig": 6981763.4756,
+     "max_abs": 0.2125,
+     "max_rel": 61.988,
+     "zero_refs": 0
+    },
+    "128": {
+     "n": 65536,
+     "sig_n": 62140,
+     "max_ulp": 154074324402.4991,
+     "max_ulp_sig": 76463516.7593,
+     "rms_ulp": 831430908.1046,
+     "rms_ulp_sig": 4457378.6038,
+     "max_abs": 0.50228,
+     "max_rel": 12586.0,
+     "zero_refs": 0
+    },
+    "512": {
+     "n": 262144,
+     "sig_n": 244751,
+     "max_ulp": 418335237673.0515,
+     "max_ulp_sig": 46452415.8923,
+     "rms_ulp": 959623595.8121,
+     "rms_ulp_sig": 3771267.5196,
+     "max_abs": 0.563,
+     "max_rel": 34476.0,
+     "zero_refs": 0
+    },
+    "2048": {
+     "n": 1048576,
+     "sig_n": 979151,
+     "max_ulp": 639558060447.1016,
+     "max_ulp_sig": 64665852.5338,
+     "rms_ulp": 1202478052.6908,
+     "rms_ulp_sig": 3767191.3967,
+     "max_abs": 0.62559,
+     "max_rel": 64617.0,
+     "zero_refs": 0
+    }
+   }
+  },
+  "nvfp4->fp16": {
+   "arithmetic": {
+    "1": {
+     "n": 512,
+     "sig_n": 501,
+     "max_ulp": 0.4999,
+     "max_ulp_sig": 0.4999,
+     "rms_ulp": 0.2856,
+     "rms_ulp_sig": 0.2859,
+     "max_abs": 0.00090367,
+     "max_rel": 0.00047081,
+     "zero_refs": 0
+    },
+    "128": {
+     "n": 65536,
+     "sig_n": 62230,
+     "max_ulp": 0.9427,
+     "max_ulp_sig": 0.5003,
+     "rms_ulp": 0.2884,
+     "rms_ulp_sig": 0.2881,
+     "max_abs": 0.0019126,
+     "max_rel": 0.0094828,
+     "zero_refs": 0
+    },
+    "512": {
+     "n": 262144,
+     "sig_n": 244305,
+     "max_ulp": 1.0529,
+     "max_ulp_sig": 0.5003,
+     "rms_ulp": 0.2886,
+     "rms_ulp_sig": 0.2886,
+     "max_abs": 0.0019126,
+     "max_rel": 1.0,
+     "zero_refs": 0
+    },
+    "2048": {
+     "n": 1048576,
+     "sig_n": 976460,
+     "max_ulp": 1.0529,
+     "max_ulp_sig": 0.5005,
+     "rms_ulp": 0.2888,
+     "rms_ulp_sig": 0.2888,
+     "max_abs": 0.0019466,
+     "max_rel": 1.0,
+     "zero_refs": 0
+    }
+   },
+   "end_to_end": {
+    "1": {
+     "n": 512,
+     "sig_n": 500,
+     "max_ulp": 76829.0122,
+     "max_ulp_sig": 7058.8363,
+     "rms_ulp": 3703.0805,
+     "rms_ulp_sig": 752.8054,
+     "max_abs": 0.21868,
+     "max_rel": 51.185,
+     "zero_refs": 0
+    },
+    "128": {
+     "n": 65536,
+     "sig_n": 62140,
+     "max_ulp": 3768657.8319,
+     "max_ulp_sig": 10243.3316,
+     "rms_ulp": 24568.4127,
+     "rms_ulp_sig": 533.8146,
+     "max_abs": 0.43989,
+     "max_rel": 12603.0,
+     "zero_refs": 0
+    },
+    "512": {
+     "n": 262144,
+     "sig_n": 244751,
+     "max_ulp": 3768657.8319,
+     "max_ulp_sig": 6514.5389,
+     "rms_ulp": 19530.2345,
+     "rms_ulp_sig": 449.222,
+     "max_abs": 0.55811,
+     "max_rel": 49335.0,
+     "zero_refs": 0
+    },
+    "2048": {
+     "n": 1048576,
+     "sig_n": 979151,
+     "max_ulp": 4306167.5022,
+     "max_ulp_sig": 7785.3818,
+     "rms_ulp": 21070.4262,
+     "rms_ulp_sig": 449.2013,
+     "max_abs": 0.59633,
+     "max_rel": 82612.0,
+     "zero_refs": 0
+    }
+   }
+  },
+  "nvfp4->fp32": {
+   "arithmetic": {
+    "1": {
+     "n": 512,
+     "sig_n": 501,
+     "max_ulp": 494.4062,
+     "max_ulp_sig": 14.1641,
+     "rms_ulp": 22.0689,
+     "rms_ulp_sig": 1.6833,
+     "max_abs": 1.1249e-07,
+     "max_rel": 3.0051e-05,
+     "zero_refs": 0
+    },
+    "128": {
+     "n": 65536,
+     "sig_n": 62230,
+     "max_ulp": 157942.0,
+     "max_ulp_sig": 14.7185,
+     "rms_ulp": 619.4199,
+     "rms_ulp_sig": 1.1097,
+     "max_abs": 2.1673e-07,
+     "max_rel": 0.011263,
+     "zero_refs": 0
+    },
+    "512": {
+     "n": 262144,
+     "sig_n": 244305,
+     "max_ulp": 16148480.0,
+     "max_ulp_sig": 15.5601,
+     "rms_ulp": 31541.5514,
+     "rms_ulp_sig": 0.9543,
+     "max_abs": 3.0118e-07,
+     "max_rel": 1.0,
+     "zero_refs": 0
+    },
+    "2048": {
+     "n": 1048576,
+     "sig_n": 976460,
+     "max_ulp": 16148480.0,
+     "max_ulp_sig": 15.5601,
+     "rms_ulp": 15771.34,
+     "rms_ulp_sig": 0.9521,
+     "max_abs": 3.0118e-07,
+     "max_rel": 1.0,
+     "zero_refs": 0
+    }
+   },
+   "end_to_end": {
+    "1": {
+     "n": 512,
+     "sig_n": 500,
+     "max_ulp": 629269348.051,
+     "max_ulp_sig": 57812091.2258,
+     "rms_ulp": 30331584.6748,
+     "rms_ulp_sig": 6166332.324,
+     "max_abs": 0.21865,
+     "max_rel": 51.176,
+     "zero_refs": 0
+    },
+    "128": {
+     "n": 65536,
+     "sig_n": 62140,
+     "max_ulp": 134139195424.1835,
+     "max_ulp_sig": 83899620.7593,
+     "rms_ulp": 720751047.001,
+     "rms_ulp_sig": 4372985.1569,
+     "max_abs": 0.43938,
+     "max_rel": 12601.0,
+     "zero_refs": 0
+    },
+    "512": {
+     "n": 262144,
+     "sig_n": 244751,
+     "max_ulp": 598538724905.0515,
+     "max_ulp_sig": 53339910.8399,
+     "rms_ulp": 1267697872.2567,
+     "rms_ulp_sig": 3680013.5068,
+     "max_abs": 0.55808,
+     "max_rel": 49328.0,
+     "zero_refs": 0
+    },
+    "2048": {
+     "n": 1048576,
+     "sig_n": 979151,
+     "max_ulp": 874310044063.1016,
+     "max_ulp_sig": 63781799.4411,
+     "rms_ulp": 1412325321.1732,
+     "rms_ulp_sig": 3679855.671,
+     "max_abs": 0.59622,
+     "max_rel": 82587.0,
+     "zero_refs": 0
+    }
+   }
+  }
+ },
+ "measured_envelope_summary": {
+  "arithmetic_fp16_output_max_ulp_sig": {
+   "fp8->fp16": 0.5,
+   "nvfp4->fp16": 0.5005
+  },
+  "arithmetic_fp32_output": {
+   "fp32->fp32": {
+    "max_ulp_sig": 383.8667,
+    "max_abs": 4.8768e-06
+   },
+   "fp8->fp32": {
+    "max_ulp_sig": 0.0,
+    "max_abs": 0.0
+   },
+   "nvfp4->fp32": {
+    "max_ulp_sig": 15.5601,
+    "max_abs": 3.0118e-07
+   }
+  },
+  "end_to_end_max_abs": {
+   "fp32->fp32": 0.59622,
+   "fp8->fp16": 0.62598,
+   "fp8->fp32": 0.62559,
+   "nvfp4->fp16": 0.59633,
+   "nvfp4->fp32": 0.59622
+  }
+ },
+ "bit_invariance": {
+  "fp32->fp32": {
+   "batch": false,
+   "memory": true,
+   "run_to_run": true,
+   "detail": {
+    "batch_pairs": [
+     {
+      "M_a": 1,
+      "M_b": 128,
+      "same": 31,
+      "tot": 512,
+      "bits_identical": false,
+      "maxdiff": 1.0729e-06
+     },
+     {
+      "M_a": 1,
+      "M_b": 512,
+      "same": 30,
+      "tot": 512,
+      "bits_identical": false,
+      "maxdiff": 1.4305e-06
+     },
+     {
+      "M_a": 1,
+      "M_b": 2048,
+      "same": 28,
+      "tot": 512,
+      "bits_identical": false,
+      "maxdiff": 2.3246e-06
+     },
+     {
+      "M_a": 128,
+      "M_b": 512,
+      "same": 4373,
+      "tot": 65536,
+      "bits_identical": false,
+      "maxdiff": 2.6226e-06
+     },
+     {
+      "M_a": 128,
+      "M_b": 2048,
+      "same": 3277,
+      "tot": 65536,
+      "bits_identical": false,
+      "maxdiff": 4.2915e-06
+     },
+     {
+      "M_a": 512,
+      "M_b": 2048,
+      "same": 13374,
+      "tot": 262144,
+      "bits_identical": false,
+      "maxdiff": 5.4836e-06
+     }
+    ],
+    "memory_placements": [
+     {
+      "M": 512,
+      "placement": "managed",
+      "same": 262144,
+      "tot": 262144,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M": 512,
+      "placement": "managed_prefetch",
+      "same": 262144,
+      "tot": 262144,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     }
+    ],
+    "run_to_run_M512": {
+     "runs": 5,
+     "all_identical": true
+    }
+   },
+   "reproducibility_ulp_k": null
+  },
+  "fp8->fp16": {
+   "batch": true,
+   "memory": true,
+   "run_to_run": true,
+   "detail": {
+    "batch_pairs": [
+     {
+      "M_a": 1,
+      "M_b": 128,
+      "same": 512,
+      "tot": 512,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 1,
+      "M_b": 512,
+      "same": 512,
+      "tot": 512,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 1,
+      "M_b": 2048,
+      "same": 512,
+      "tot": 512,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 128,
+      "M_b": 512,
+      "same": 65536,
+      "tot": 65536,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 128,
+      "M_b": 2048,
+      "same": 65536,
+      "tot": 65536,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 512,
+      "M_b": 2048,
+      "same": 262144,
+      "tot": 262144,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     }
+    ],
+    "memory_placements": [
+     {
+      "M": 512,
+      "placement": "managed",
+      "same": 262144,
+      "tot": 262144,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M": 512,
+      "placement": "managed_prefetch",
+      "same": 262144,
+      "tot": 262144,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     }
+    ],
+    "run_to_run_M512": {
+     "runs": 5,
+     "all_identical": true
+    }
+   },
+   "reproducibility_ulp_k": 0
+  },
+  "fp8->fp32": {
+   "batch": true,
+   "memory": true,
+   "run_to_run": true,
+   "detail": {
+    "batch_pairs": [
+     {
+      "M_a": 1,
+      "M_b": 128,
+      "same": 512,
+      "tot": 512,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 1,
+      "M_b": 512,
+      "same": 512,
+      "tot": 512,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 1,
+      "M_b": 2048,
+      "same": 512,
+      "tot": 512,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 128,
+      "M_b": 512,
+      "same": 65536,
+      "tot": 65536,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 128,
+      "M_b": 2048,
+      "same": 65536,
+      "tot": 65536,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 512,
+      "M_b": 2048,
+      "same": 262144,
+      "tot": 262144,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     }
+    ],
+    "memory_placements": [
+     {
+      "M": 512,
+      "placement": "managed",
+      "same": 262144,
+      "tot": 262144,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M": 512,
+      "placement": "managed_prefetch",
+      "same": 262144,
+      "tot": 262144,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     }
+    ],
+    "run_to_run_M512": {
+     "runs": 5,
+     "all_identical": true
+    }
+   },
+   "reproducibility_ulp_k": 0
+  },
+  "nvfp4->fp16": {
+   "batch": true,
+   "memory": true,
+   "run_to_run": true,
+   "detail": {
+    "batch_pairs": [
+     {
+      "M_a": 1,
+      "M_b": 128,
+      "same": 512,
+      "tot": 512,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 1,
+      "M_b": 512,
+      "same": 512,
+      "tot": 512,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 1,
+      "M_b": 2048,
+      "same": 512,
+      "tot": 512,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 128,
+      "M_b": 512,
+      "same": 65536,
+      "tot": 65536,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 128,
+      "M_b": 2048,
+      "same": 65536,
+      "tot": 65536,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 512,
+      "M_b": 2048,
+      "same": 262144,
+      "tot": 262144,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     }
+    ],
+    "memory_placements": [
+     {
+      "M": 512,
+      "placement": "managed",
+      "same": 262144,
+      "tot": 262144,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M": 512,
+      "placement": "managed_prefetch",
+      "same": 262144,
+      "tot": 262144,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     }
+    ],
+    "run_to_run_M512": {
+     "runs": 5,
+     "all_identical": true
+    }
+   },
+   "reproducibility_ulp_k": 0
+  },
+  "nvfp4->fp32": {
+   "batch": true,
+   "memory": true,
+   "run_to_run": true,
+   "detail": {
+    "batch_pairs": [
+     {
+      "M_a": 1,
+      "M_b": 128,
+      "same": 512,
+      "tot": 512,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 1,
+      "M_b": 512,
+      "same": 512,
+      "tot": 512,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 1,
+      "M_b": 2048,
+      "same": 512,
+      "tot": 512,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 128,
+      "M_b": 512,
+      "same": 65536,
+      "tot": 65536,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 128,
+      "M_b": 2048,
+      "same": 65536,
+      "tot": 65536,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M_a": 512,
+      "M_b": 2048,
+      "same": 262144,
+      "tot": 262144,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     }
+    ],
+    "memory_placements": [
+     {
+      "M": 512,
+      "placement": "managed",
+      "same": 262144,
+      "tot": 262144,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     },
+     {
+      "M": 512,
+      "placement": "managed_prefetch",
+      "same": 262144,
+      "tot": 262144,
+      "bits_identical": true,
+      "maxdiff": 0.0
+     }
+    ],
+    "run_to_run_M512": {
+     "runs": 5,
+     "all_identical": true
+    }
+   },
+   "reproducibility_ulp_k": 0
+  },
+  "fp32->fp16": {
+   "supported": false,
+   "note": "NOALGO from cuBLASLt heuristic (cuBLASLt 131100) for all M; fp32 output used instead"
+  }
+ },
+ "box_state": {
+  "captured_utc": "2026-12-30T07:56:01.323566+00:00",
+  "host": "NVIDIA Thor (arm64 Ubuntu 24.04, Blackwell sm_110a)",
+  "load_avg_at_run": 10.35,
+  "load_avg_1_5_15": "14.81 11.59 18.19 22/1886 211259",
+  "contended": true,
+  "contention_note": "box shared with llama-server (~55 GiB RSS) and other fleet lanes; bit/ULP results are contention-independent, timings are not (no timings claimed here)",
+  "gpu_freq_khz_at_run": 1575000000,
+  "gpu_temp_c": "57",
+  "gpu_util_pct": "97 %",
+  "gpu_power_w": "48.77 W",
+  "mem_available_gib": "52.4",
+  "driver_version": "595.113",
+  "cuda_runtime": "13050",
+  "device_name": "NVIDIA Thor",
+  "sm_count": 20,
+  "omp_threads": 14
+ },
+ "cublasLt_version": 131100,
+ "cuda_version": 13050,
+ "cuda_compile_arch": "sm_110a (SASS, nvcc -O3 -arch=sm_110a -std=c++17, no PTX/NVRTC JIT)",
+ "claim_tags": {
+  "PROVED": [],
+  "MEASURED": [
+   "NVFP4->FP16 and FP8->FP16 arithmetic envelopes vs FP64: max_ulp_sig = 0.5000-0.5005 (correctly rounded to nearest FP16), rms_ulp_sig ~0.289, across M in {1,128,512,2048}; 1,376,768 element evaluations per config (512+65536+262144+1048576)",
+   "FP8->FP32 arithmetic vs FP64 on the exact FP8 operands: 0.0000 ULP / 0.0 abs on all 1,376,768 elements across M (exact)",
+   "NVFP4->FP32 arithmetic vs FP64: max_ulp_sig 14.16-15.56, rms_ulp_sig 0.95-1.68, max_abs <= 3.01e-7",
+   "FP32 cublasSgemm arithmetic vs FP64: max_abs 1.03e-6..4.88e-6, max_ulp_sig 180.9-383.9, rms_ulp_sig 12.3-18.2",
+   "NVFP4 (both output fmts) and FP8 (both output fmts) are 100% bit-identical across batch M, memory placement (device/managed/managed+prefetch) and 5 repeated runs on this box/cuBLASLt 131100",
+   "FP32 cublasSgemm is NOT bit-invariant across M (e.g. M=512 vs M=2048: 13374/262144 identical, maxdiff 5.48e-6) while being run-to-run and memory-placement bit-identical",
+   "End-to-end (activation NVFP4 quantization included) max_abs <= 0.596 on outputs with max|anchor| ~6.4; FP8 input quantization adds max_abs <= 0.221",
+   "fp32-compute -> FP16-output via cuBLASLt returns NOALGO for all M on cuBLASLt 131100"
+  ],
+  "CONJECTURED": [
+   "The 0.5 ULP FP16-output arithmetic ceiling generalizes to other K/N shapes and other sm_110a stacks (only q_proj_L0 N=512 K=3072 measured here)",
+   "FP8->FP32 exactness is a property of 3-bit-mantissa E4M3 products + FP32 accumulation for this K; larger K may eventually round"
+  ],
+  "OPEN": [
+   "Other weight shapes (v_proj_L0 N=9216 K=3072, down_proj_L1 N=3072 K=12288) and M>2048",
+   "BF16 output format; other FP8 scale granularities (per-block vs per-tensor)",
+   "Thermal/clock sweep (experiment #9) and bit-flip corruption (experiment #11) as separate axes",
+   "Idle-box timing (not measured; box contended)"
+  ]
+ }
+}
