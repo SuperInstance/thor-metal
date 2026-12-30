@@ -1,0 +1,56 @@
+=== INVARIANCE q_proj_L0 (fixed) ===
+# device=NVIDIA Thor cc=11.0 SMPs=20 cublasLt=131100 load=9.8 freq_khz=1575000000
+# weight=weights/q_proj_L0 N=512 K=3072 global_scale=1.031785e-04 packed_bytes=786432
+# flag=ALIGN_16B M=1 NOALGO
+# flag=ALIGN_16B M=8 NOALGO
+# flag=ALIGN_16B M=64 NOALGO
+# flag=ALIGN_16B M=128 NOALGO
+# flag=ALIGN_16B M=512 NOALGO
+# flag=ALIGN_16B M=2048 NOALGO
+# flag=AUTO M=1 NOALGO
+# flag=AUTO M=8 NOALGO
+# flag=AUTO M=64 NOALGO
+# flag=AUTO M=128 NOALGO
+# flag=AUTO M=512 NOALGO
+# flag=AUTO M=2048 NOALGO
+RESULT invariance flag=UNSET M=1 vs M=2048 bit_identical=512/512 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=UNSET M=8 vs M=2048 bit_identical=4096/4096 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=UNSET M=64 vs M=2048 bit_identical=32768/32768 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=UNSET M=128 vs M=2048 bit_identical=65536/65536 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=UNSET M=512 vs M=2048 bit_identical=262144/262144 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=DISABLED M=1 vs M=2048 bit_identical=512/512 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=DISABLED M=8 vs M=2048 bit_identical=4096/4096 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=DISABLED M=64 vs M=2048 bit_identical=32768/32768 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=DISABLED M=128 vs M=2048 bit_identical=65536/65536 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=DISABLED M=512 vs M=2048 bit_identical=262144/262144 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT crossflag flag=DISABLED vs UNSET M=2048 bit_identical=1048576/1048576 (100.0000%) maxdiff=0.000e+00
+RESULT crossflag flag=ALIGN_16B M=2048 NOALGO
+RESULT crossflag flag=AUTO M=2048 NOALGO
+=== INVARIANCE down_proj_L1 (fixed) ===
+# device=NVIDIA Thor cc=11.0 SMPs=20 cublasLt=131100 load=9.8 freq_khz=1575000000
+# weight=weights/down_proj_L1 N=3072 K=12288 global_scale=2.717518e-04 packed_bytes=18874368
+# flag=ALIGN_16B M=1 NOALGO
+# flag=ALIGN_16B M=8 NOALGO
+# flag=ALIGN_16B M=64 NOALGO
+# flag=ALIGN_16B M=128 NOALGO
+# flag=ALIGN_16B M=512 NOALGO
+# flag=ALIGN_16B M=2048 NOALGO
+# flag=AUTO M=1 NOALGO
+# flag=AUTO M=8 NOALGO
+# flag=AUTO M=64 NOALGO
+# flag=AUTO M=128 NOALGO
+# flag=AUTO M=512 NOALGO
+# flag=AUTO M=2048 NOALGO
+RESULT invariance flag=UNSET M=1 vs M=2048 bit_identical=3072/3072 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=UNSET M=8 vs M=2048 bit_identical=24576/24576 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=UNSET M=64 vs M=2048 bit_identical=196608/196608 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=UNSET M=128 vs M=2048 bit_identical=393216/393216 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=UNSET M=512 vs M=2048 bit_identical=1572864/1572864 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=DISABLED M=1 vs M=2048 bit_identical=3072/3072 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=DISABLED M=8 vs M=2048 bit_identical=24576/24576 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=DISABLED M=64 vs M=2048 bit_identical=196608/196608 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=DISABLED M=128 vs M=2048 bit_identical=393216/393216 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT invariance flag=DISABLED M=512 vs M=2048 bit_identical=1572864/1572864 (100.0000%) maxdiff=0.000e+00 rmsdiff=0.000e+00
+RESULT crossflag flag=DISABLED vs UNSET M=2048 bit_identical=6291456/6291456 (100.0000%) maxdiff=0.000e+00
+RESULT crossflag flag=ALIGN_16B M=2048 NOALGO
+RESULT crossflag flag=AUTO M=2048 NOALGO

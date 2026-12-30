@@ -1,0 +1,80 @@
+=== INVARIANCE q_proj_L0 ===
+# device=NVIDIA Thor cc=11.0 SMPs=20 cublasLt=131100 load=8.1 freq_khz=1575000000
+# weight=weights/q_proj_L0 N=512 K=3072 global_scale=1.031785e-04 packed_bytes=786432
+# flag=ALIGN_16B M=1 NOALGO
+# flag=ALIGN_16B M=8 NOALGO
+# flag=ALIGN_16B M=64 NOALGO
+# flag=ALIGN_16B M=128 NOALGO
+# flag=ALIGN_16B M=512 NOALGO
+# flag=ALIGN_16B M=2048 NOALGO
+# flag=AUTO M=1 NOALGO
+# flag=AUTO M=8 NOALGO
+# flag=AUTO M=64 NOALGO
+# flag=AUTO M=128 NOALGO
+# flag=AUTO M=512 NOALGO
+# flag=AUTO M=2048 NOALGO
+RESULT invariance flag=UNSET M=1 vs M=2048 bit_identical=1/512 (0.1953%) maxdiff=4.043e+00
+RESULT invariance flag=UNSET M=8 vs M=2048 bit_identical=8/4096 (0.1953%) maxdiff=4.695e+00
+RESULT invariance flag=UNSET M=64 vs M=2048 bit_identical=68/32768 (0.2075%) maxdiff=6.538e+00
+RESULT invariance flag=UNSET M=128 vs M=2048 bit_identical=136/65536 (0.2075%) maxdiff=5.996e+00
+RESULT invariance flag=UNSET M=512 vs M=2048 bit_identical=535/262144 (0.2041%) maxdiff=7.197e+00
+RESULT invariance flag=DISABLED M=1 vs M=2048 bit_identical=1/512 (0.1953%) maxdiff=4.043e+00
+RESULT invariance flag=DISABLED M=8 vs M=2048 bit_identical=8/4096 (0.1953%) maxdiff=4.695e+00
+RESULT invariance flag=DISABLED M=64 vs M=2048 bit_identical=68/32768 (0.2075%) maxdiff=6.538e+00
+RESULT invariance flag=DISABLED M=128 vs M=2048 bit_identical=136/65536 (0.2075%) maxdiff=5.996e+00
+RESULT invariance flag=DISABLED M=512 vs M=2048 bit_identical=535/262144 (0.2041%) maxdiff=7.197e+00
+RESULT crossflag flag=DISABLED vs UNSET M=2048 bit_identical=1048576/1048576 (100.0000%) maxdiff=0.000e+00
+RESULT crossflag flag=ALIGN_16B M=2048 NOALGO
+RESULT crossflag flag=AUTO M=2048 NOALGO
+=== INVARIANCE down_proj_L1 ===
+# device=NVIDIA Thor cc=11.0 SMPs=20 cublasLt=131100 load=8.1 freq_khz=1575000000
+# weight=weights/down_proj_L1 N=3072 K=12288 global_scale=2.717518e-04 packed_bytes=18874368
+# flag=ALIGN_16B M=1 NOALGO
+# flag=ALIGN_16B M=8 NOALGO
+# flag=ALIGN_16B M=64 NOALGO
+# flag=ALIGN_16B M=128 NOALGO
+# flag=ALIGN_16B M=512 NOALGO
+# flag=ALIGN_16B M=2048 NOALGO
+# flag=AUTO M=1 NOALGO
+# flag=AUTO M=8 NOALGO
+# flag=AUTO M=64 NOALGO
+# flag=AUTO M=128 NOALGO
+# flag=AUTO M=512 NOALGO
+# flag=AUTO M=2048 NOALGO
+RESULT invariance flag=UNSET M=1 vs M=2048 bit_identical=1/3072 (0.0326%) maxdiff=8.986e+00
+RESULT invariance flag=UNSET M=8 vs M=2048 bit_identical=10/24576 (0.0407%) maxdiff=1.040e+01
+RESULT invariance flag=UNSET M=64 vs M=2048 bit_identical=81/196608 (0.0412%) maxdiff=1.088e+01
+RESULT invariance flag=UNSET M=128 vs M=2048 bit_identical=171/393216 (0.0435%) maxdiff=1.191e+01
+RESULT invariance flag=UNSET M=512 vs M=2048 bit_identical=716/1572864 (0.0455%) maxdiff=1.462e+01
+RESULT invariance flag=DISABLED M=1 vs M=2048 bit_identical=1/3072 (0.0326%) maxdiff=8.986e+00
+RESULT invariance flag=DISABLED M=8 vs M=2048 bit_identical=10/24576 (0.0407%) maxdiff=1.040e+01
+RESULT invariance flag=DISABLED M=64 vs M=2048 bit_identical=81/196608 (0.0412%) maxdiff=1.088e+01
+RESULT invariance flag=DISABLED M=128 vs M=2048 bit_identical=171/393216 (0.0435%) maxdiff=1.191e+01
+RESULT invariance flag=DISABLED M=512 vs M=2048 bit_identical=716/1572864 (0.0455%) maxdiff=1.462e+01
+RESULT crossflag flag=DISABLED vs UNSET M=2048 bit_identical=6291456/6291456 (100.0000%) maxdiff=0.000e+00
+RESULT crossflag flag=ALIGN_16B M=2048 NOALGO
+RESULT crossflag flag=AUTO M=2048 NOALGO
+=== BENCH ===
+# device=NVIDIA Thor cc=11.0 SMPs=20 cublasLt=131100 load=8.0 freq_khz=1575000000
+# weight=weights/q_proj_L0 N=512 K=3072 global_scale=1.031785e-04 packed_bytes=786432
+RESULT bench M=512 N=512 K=3072 ms=0.0070 tflops=230.9 load=8.0 freq_khz=1575000000
+# device=NVIDIA Thor cc=11.0 SMPs=20 cublasLt=131100 load=8.0 freq_khz=1575000000
+# weight=weights/q_proj_L0 N=512 K=3072 global_scale=1.031785e-04 packed_bytes=786432
+RESULT bench M=2048 N=512 K=3072 ms=0.0143 tflops=449.7 load=8.3 freq_khz=1575000000
+# device=NVIDIA Thor cc=11.0 SMPs=20 cublasLt=131100 load=8.3 freq_khz=1575000000
+# weight=weights/v_proj_L0 N=9216 K=3072 global_scale=1.293364e-04 packed_bytes=14155776
+RESULT bench M=512 N=9216 K=3072 ms=0.0593 tflops=488.7 load=8.3 freq_khz=1575000000
+# device=NVIDIA Thor cc=11.0 SMPs=20 cublasLt=131100 load=8.3 freq_khz=1575000000
+# weight=weights/v_proj_L0 N=9216 K=3072 global_scale=1.293364e-04 packed_bytes=14155776
+RESULT bench M=2048 N=9216 K=3072 ms=0.6546 tflops=177.2 load=8.4 freq_khz=1575000000
+# device=NVIDIA Thor cc=11.0 SMPs=20 cublasLt=131100 load=8.4 freq_khz=1575000000
+# weight=weights/down_proj_L1 N=3072 K=12288 global_scale=2.717518e-04 packed_bytes=18874368
+RESULT bench M=512 N=3072 K=12288 ms=0.0637 tflops=606.6 load=8.4 freq_khz=1575000000
+# device=NVIDIA Thor cc=11.0 SMPs=20 cublasLt=131100 load=8.4 freq_khz=1575000000
+# weight=weights/down_proj_L1 N=3072 K=12288 global_scale=2.717518e-04 packed_bytes=18874368
+RESULT bench M=2048 N=3072 K=12288 ms=0.6895 tflops=224.2 load=8.5 freq_khz=1575000000
+=== MANAGED q_proj_L0 ===
+# device=NVIDIA Thor cc=11.0 SMPs=20 cublasLt=131100 load=8.5 freq_khz=1575000000
+# weight=weights/q_proj_L0 N=512 K=3072 global_scale=1.031785e-04 packed_bytes=786432
+RESULT managed noprefetch M=512 bit_identical=262144/262144 first_ms=2.014 load=8.5
+RESULT managed prefetch M=512 bit_identical=262144/262144 load=8.5

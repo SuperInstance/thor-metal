@@ -1,0 +1,23 @@
+{
+ "q_proj_L0": {
+  "N": 512,
+  "K": 3072,
+  "global_scale": 0.00010317847773,
+  "packed_sha256": "36f24e35266896d9dd3a91435e421b2befc65b60653ec2782d025531100f31c1",
+  "source": "Dory2.0-4B-NVFP4 model-00001-of-00002.safetensors"
+ },
+ "v_proj_L0": {
+  "N": 9216,
+  "K": 3072,
+  "global_scale": 0.00012933640392,
+  "packed_sha256": "09e09f3ecac6386ca284ae7c428b4e415b01d6adc69ce3cabc5052a1bd8d03b2",
+  "source": "Dory2.0-4B-NVFP4 model-00001-of-00002.safetensors"
+ },
+ "down_proj_L1": {
+  "N": 3072,
+  "K": 12288,
+  "global_scale": 0.0002717517782,
+  "packed_sha256": "13d955432ac3f1e92dfa9536a81af207e04389f3eda92fc9b9c8c842c80c7603",
+  "source": "Dory2.0-4B-NVFP4 model-00001-of-00002.safetensors"
+ }
+}

@@ -1,0 +1,40 @@
+# device=NVIDIA Thor cc=11.0 SMPs=20 cublasLt=131100 load=9.5 freq_khz=1575000000
+# weight=weights/q_proj_L0 N=512 K=3072 global_scale=1.031785e-04 packed_bytes=786432
+RESULT correctness M=1 N=512 K=3072 errRMS=1.632e-04 errMax=9.031e-04 load=9.5
+# device=NVIDIA Thor cc=11.0 SMPs=20 cublasLt=131100 load=9.5 freq_khz=1575000000
+# weight=weights/q_proj_L0 N=512 K=3072 global_scale=1.031785e-04 packed_bytes=786432
+RESULT correctness M=8 N=512 K=3072 errRMS=1.630e-04 errMax=9.522e-04 load=9.5
+# device=NVIDIA Thor cc=11.0 SMPs=20 cublasLt=131100 load=9.5 freq_khz=1575000000
+# weight=weights/q_proj_L0 N=512 K=3072 global_scale=1.031785e-04 packed_bytes=786432
+RESULT correctness M=512 N=512 K=3072 errRMS=1.649e-04 errMax=1.914e-03 load=9.5
+# device=NVIDIA Thor cc=11.0 SMPs=20 cublasLt=131100 load=9.5 freq_khz=1575000000
+# weight=weights/q_proj_L0 N=512 K=3072 global_scale=1.031785e-04 packed_bytes=786432
+RESULT correctness M=2048 N=512 K=3072 errRMS=1.657e-04 errMax=1.946e-03 load=9.5
+=== INVARIANCE q_proj (with rmsdiff) ===
+# device=NVIDIA Thor cc=11.0 SMPs=20 cublasLt=131100 load=9.5 freq_khz=1575000000
+# weight=weights/q_proj_L0 N=512 K=3072 global_scale=1.031785e-04 packed_bytes=786432
+# flag=ALIGN_16B M=1 NOALGO
+# flag=ALIGN_16B M=8 NOALGO
+# flag=ALIGN_16B M=64 NOALGO
+# flag=ALIGN_16B M=128 NOALGO
+# flag=ALIGN_16B M=512 NOALGO
+# flag=ALIGN_16B M=2048 NOALGO
+# flag=AUTO M=1 NOALGO
+# flag=AUTO M=8 NOALGO
+# flag=AUTO M=64 NOALGO
+# flag=AUTO M=128 NOALGO
+# flag=AUTO M=512 NOALGO
+# flag=AUTO M=2048 NOALGO
+RESULT invariance flag=UNSET M=1 vs M=2048 bit_identical=1/512 (0.1953%) maxdiff=4.043e+00 rmsdiff=1.198e+00
+RESULT invariance flag=UNSET M=8 vs M=2048 bit_identical=8/4096 (0.1953%) maxdiff=4.695e+00 rmsdiff=1.196e+00
+RESULT invariance flag=UNSET M=64 vs M=2048 bit_identical=68/32768 (0.2075%) maxdiff=6.538e+00 rmsdiff=1.137e+00
+RESULT invariance flag=UNSET M=128 vs M=2048 bit_identical=136/65536 (0.2075%) maxdiff=5.996e+00 rmsdiff=1.130e+00
+RESULT invariance flag=UNSET M=512 vs M=2048 bit_identical=535/262144 (0.2041%) maxdiff=7.197e+00 rmsdiff=1.150e+00
+RESULT invariance flag=DISABLED M=1 vs M=2048 bit_identical=1/512 (0.1953%) maxdiff=4.043e+00 rmsdiff=1.198e+00
+RESULT invariance flag=DISABLED M=8 vs M=2048 bit_identical=8/4096 (0.1953%) maxdiff=4.695e+00 rmsdiff=1.196e+00
+RESULT invariance flag=DISABLED M=64 vs M=2048 bit_identical=68/32768 (0.2075%) maxdiff=6.538e+00 rmsdiff=1.137e+00
+RESULT invariance flag=DISABLED M=128 vs M=2048 bit_identical=136/65536 (0.2075%) maxdiff=5.996e+00 rmsdiff=1.130e+00
+RESULT invariance flag=DISABLED M=512 vs M=2048 bit_identical=535/262144 (0.2041%) maxdiff=7.197e+00 rmsdiff=1.150e+00
+RESULT crossflag flag=DISABLED vs UNSET M=2048 bit_identical=1048576/1048576 (100.0000%) maxdiff=0.000e+00
+RESULT crossflag flag=ALIGN_16B M=2048 NOALGO
+RESULT crossflag flag=AUTO M=2048 NOALGO
