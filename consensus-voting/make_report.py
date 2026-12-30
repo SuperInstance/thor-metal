@@ -422,7 +422,7 @@ A("- `detector_eval.json`, `detector_summary.csv`, `lopo.csv`, "
   "`run_meta.json`, `logs/`")
 A("- `run_all.sh` — end-to-end rerun (≈5 s CPU + GPU check)")
 A("")
-A("Report also at `~/fleet-handoff/reports/consensus-voting.md`. Published commit: **COMMIT_PLACEHOLDER**.")
+A("Report also at `~/fleet-handoff/reports/consensus-voting.md`. Published commit: **0a827f1** (`SuperInstance/thor-metal`, `consensus-voting/`).")
 A("")
 
 text = "\n".join(L)
