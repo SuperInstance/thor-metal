@@ -1,0 +1,169 @@
+==============================================================================
+Experiment #4: anytime-validity on the quantized wire (live sequential test)
+==============================================================================
+python 3.12.3 | numpy 1.26.4 | scipy ? | host thor | cpus 14 | workers 8
+base seed 20261229 | alpha 0.050 | threshold log2(1/alpha) = 4.321928095 | chunk 262144
+arms: fp64-control, nvfp4-down, nvfp4-nearest, nvfp4-up, e4m3-down
+loadavg at start: 10.64 10.39 9.72
+code hashes: seq_transport.py 2de9c573c25c9bb9 | nvfp4_transport.py 92ef981ff8f8da43
+
+condition null_bernoulli_N1e6            process=bernoulli        param=0.5 N=1000000 seeds=256 kind=null (7.36s)
+   fp64-control  typeI=  7/256=0.0273 [Wilson 0.0133,0.0554] binomP=0.9737 drift=-0.20753 bits/step collapsed=0
+   nvfp4-down    typeI=  7/256=0.0273 [Wilson 0.0133,0.0554] binomP=0.9737 drift=-0.20753 bits/step collapsed=0
+   nvfp4-nearest typeI=  7/256=0.0273 [Wilson 0.0133,0.0554] binomP=0.9737 drift=-0.20753 bits/step collapsed=0
+   nvfp4-up      typeI=  7/256=0.0273 [Wilson 0.0133,0.0554] binomP=0.9737 drift=-0.20753 bits/step collapsed=0
+   e4m3-down     typeI=  7/256=0.0273 [Wilson 0.0133,0.0554] binomP=0.9737 drift=-0.20753 bits/step collapsed=0
+
+condition null_bounded_uniform_N1e6      process=bounded_uniform  param=0.0 N=1000000 seeds=256 kind=null (8.82s)
+   fp64-control  typeI=  8/256=0.0312 [Wilson 0.0159,0.0604] binomP=0.9446 drift=-0.06532 bits/step collapsed=0
+   nvfp4-down    typeI=  0/256=0.0000 [Wilson 0.0000,0.0148] binomP=1.0000 drift=-0.33347 bits/step collapsed=0
+   nvfp4-nearest typeI=  3/256=0.0117 [Wilson 0.0040,0.0339] binomP=0.9998 drift=-0.08062 bits/step collapsed=0
+   nvfp4-up      typeI=256/256=1.0000 [Wilson 0.9852,1.0000] binomP=0.0000 drift=0.18090 bits/step collapsed=0
+   e4m3-down     typeI=  0/256=0.0000 [Wilson 0.0000,0.0148] binomP=1.0000 drift=-0.13422 bits/step collapsed=0
+
+condition null_pcal_N1e6                 process=pcal             param=0.0 N=1000000 seeds=256 kind=null (10.23s)
+   fp64-control  typeI=  4/256=0.0156 [Wilson 0.0061,0.0395] binomP=0.9990 drift=-0.27865 bits/step collapsed=0
+   nvfp4-down    typeI=  1/256=0.0039 [Wilson 0.0007,0.0218] binomP=1.0000 drift=NA bits/step collapsed=256
+   nvfp4-nearest typeI=  7/256=0.0273 [Wilson 0.0133,0.0554] binomP=0.9737 drift=NA bits/step collapsed=256
+   nvfp4-up      typeI=256/256=1.0000 [Wilson 0.9852,1.0000] binomP=0.0000 drift=0.02069 bits/step collapsed=0
+   e4m3-down     typeI=  3/256=0.0117 [Wilson 0.0040,0.0339] binomP=0.9998 drift=-0.34627 bits/step collapsed=0
+
+condition null_bernoulli_N1e7            process=bernoulli        param=0.5 N=10000000 seeds=64 kind=null (18.55s)
+   fp64-control  typeI=  3/ 64=0.0469 [Wilson 0.0161,0.1290] binomP=0.6265 drift=-0.20749 bits/step collapsed=0
+   nvfp4-down    typeI=  3/ 64=0.0469 [Wilson 0.0161,0.1290] binomP=0.6265 drift=-0.20750 bits/step collapsed=0
+   nvfp4-nearest typeI=  3/ 64=0.0469 [Wilson 0.0161,0.1290] binomP=0.6265 drift=-0.20749 bits/step collapsed=0
+   nvfp4-up      typeI=  3/ 64=0.0469 [Wilson 0.0161,0.1290] binomP=0.6265 drift=-0.20749 bits/step collapsed=0
+   e4m3-down     typeI=  3/ 64=0.0469 [Wilson 0.0161,0.1290] binomP=0.6265 drift=-0.20749 bits/step collapsed=0
+
+condition null_bounded_uniform_N1e7      process=bounded_uniform  param=0.0 N=10000000 seeds=64 kind=null (22.29s)
+   fp64-control  typeI=  4/ 64=0.0625 [Wilson 0.0246,0.1500] binomP=0.3986 drift=-0.06529 bits/step collapsed=0
+   nvfp4-down    typeI=  0/ 64=0.0000 [Wilson 0.0000,0.0566] binomP=1.0000 drift=-0.33343 bits/step collapsed=0
+   nvfp4-nearest typeI=  5/ 64=0.0781 [Wilson 0.0338,0.1702] binomP=0.2156 drift=-0.08059 bits/step collapsed=0
+   nvfp4-up      typeI= 64/ 64=1.0000 [Wilson 0.9434,1.0000] binomP=0.0000 drift=0.18095 bits/step collapsed=0
+   e4m3-down     typeI=  0/ 64=0.0000 [Wilson 0.0000,0.0566] binomP=1.0000 drift=-0.13419 bits/step collapsed=0
+
+condition null_pcal_N1e7                 process=pcal             param=0.0 N=10000000 seeds=64 kind=null (26.74s)
+   fp64-control  typeI=  2/ 64=0.0312 [Wilson 0.0086,0.1070] binomP=0.8361 drift=-0.27866 bits/step collapsed=0
+   nvfp4-down    typeI=  1/ 64=0.0156 [Wilson 0.0028,0.0833] binomP=0.9625 drift=NA bits/step collapsed=64
+   nvfp4-nearest typeI=  1/ 64=0.0156 [Wilson 0.0028,0.0833] binomP=0.9625 drift=NA bits/step collapsed=64
+   nvfp4-up      typeI= 64/ 64=1.0000 [Wilson 0.9434,1.0000] binomP=0.0000 drift=0.02068 bits/step collapsed=0
+   e4m3-down     typeI=  1/ 64=0.0156 [Wilson 0.0028,0.0833] binomP=0.9625 drift=-0.34628 bits/step collapsed=0
+
+condition alt_bernoulli_p0.60            process=bernoulli        param=0.6 N=1000000 seeds=256 kind=alt (7.30s)
+   fp64-control  reject=126/256=0.4922 median_steps=52.5     p75=124.0    never=130 drift=-0.04904 collapsed=0
+   nvfp4-down    reject=126/256=0.4922 median_steps=52.5     p75=124.0    never=130 drift=-0.04904 collapsed=0
+   nvfp4-nearest reject=126/256=0.4922 median_steps=52.5     p75=124.0    never=130 drift=-0.04904 collapsed=0
+   nvfp4-up      reject=126/256=0.4922 median_steps=52.5     p75=124.0    never=130 drift=-0.04904 collapsed=0
+   e4m3-down     reject=126/256=0.4922 median_steps=52.5     p75=124.0    never=130 drift=-0.04904 collapsed=0
+
+condition alt_bernoulli_p0.75            process=bernoulli        param=0.75 N=1000000 seeds=256 kind=alt (6.91s)
+   fp64-control  reject=256/256=1.0000 median_steps=19.0     p75=32.0     never=  0 drift=0.18867 collapsed=0
+   nvfp4-down    reject=256/256=1.0000 median_steps=19.0     p75=32.0     never=  0 drift=0.18867 collapsed=0
+   nvfp4-nearest reject=256/256=1.0000 median_steps=19.0     p75=32.0     never=  0 drift=0.18867 collapsed=0
+   nvfp4-up      reject=256/256=1.0000 median_steps=19.0     p75=32.0     never=  0 drift=0.18867 collapsed=0
+   e4m3-down     reject=256/256=1.0000 median_steps=19.0     p75=32.0     never=  0 drift=0.18867 collapsed=0
+
+condition alt_bounded_uniform_mu0.25     process=bounded_uniform  param=0.25 N=1000000 seeds=256 kind=alt (8.40s)
+   fp64-control  reject=256/256=1.0000 median_steps=31.0     p75=37.0     never=  0 drift=0.14227 collapsed=0
+   nvfp4-down    reject=  0/256=0.0000 median_steps=never    p75=never    never=256 drift=-0.12059 collapsed=0
+   nvfp4-nearest reject=256/256=1.0000 median_steps=34.0     p75=44.0     never=  0 drift=0.12775 collapsed=0
+   nvfp4-up      reject=256/256=1.0000 median_steps=12.0     p75=14.0     never=  0 drift=0.38521 collapsed=0
+   e4m3-down     reject=256/256=1.0000 median_steps=55.0     p75=80.0     never=  0 drift=0.07519 collapsed=0
+
+condition alt_bounded_uniform_mu0.50     process=bounded_uniform  param=0.5 N=1000000 seeds=256 kind=alt (7.61s)
+   fp64-control  reject=256/256=1.0000 median_steps=14.0     p75=16.0     never=  0 drift=0.31221 collapsed=0
+   nvfp4-down    reject=256/256=1.0000 median_steps=203.0    p75=322.2    never=  0 drift=0.01789 collapsed=0
+   nvfp4-nearest reject=256/256=1.0000 median_steps=16.0     p75=18.0     never=  0 drift=0.29425 collapsed=0
+   nvfp4-up      reject=256/256=1.0000 median_steps=8.0      p75=8.0      never=  0 drift=0.58155 collapsed=0
+   e4m3-down     reject=256/256=1.0000 median_steps=19.0     p75=21.0     never=  0 drift=0.23783 collapsed=0
+
+condition alt_pcal_theta0.50             process=pcal             param=0.5 N=1000000 seeds=256 kind=alt (10.63s)
+   fp64-control  reject=256/256=1.0000 median_steps=27.0     p75=53.8     never=  0 drift=0.10365 collapsed=0
+   nvfp4-down    reject= 18/256=0.0703 median_steps=6.5      p75=8.0      never=238 drift=NA collapsed=256
+   nvfp4-nearest reject=188/256=0.7344 median_steps=22.0     p75=40.5     never= 68 drift=NA collapsed=256
+   nvfp4-up      reject=256/256=1.0000 median_steps=10.0     p75=16.0     never=  0 drift=0.49355 collapsed=0
+   e4m3-down     reject=256/256=1.0000 median_steps=36.0     p75=102.2    never=  0 drift=0.03681 collapsed=0
+
+==============================================================================
+N_critical (first step with cumulative crossing rate > alpha and binomial p < p_crit)
+==============================================================================
+  null_bernoulli_N1e6            fp64-control  N_critical=none<=N  crossed=  7/256 rate=0.0273
+  null_bernoulli_N1e6            nvfp4-down    N_critical=none<=N  crossed=  7/256 rate=0.0273
+  null_bernoulli_N1e6            nvfp4-nearest N_critical=none<=N  crossed=  7/256 rate=0.0273
+  null_bernoulli_N1e6            nvfp4-up      N_critical=none<=N  crossed=  7/256 rate=0.0273
+  null_bernoulli_N1e6            e4m3-down     N_critical=none<=N  crossed=  7/256 rate=0.0273
+  null_bounded_uniform_N1e6      fp64-control  N_critical=none<=N  crossed=  8/256 rate=0.0312
+  null_bounded_uniform_N1e6      nvfp4-down    N_critical=none<=N  crossed=  0/256 rate=0.0000
+  null_bounded_uniform_N1e6      nvfp4-nearest N_critical=none<=N  crossed=  3/256 rate=0.0117
+  null_bounded_uniform_N1e6      nvfp4-up      N_critical=14       crossed=256/256 rate=1.0000
+  null_bounded_uniform_N1e6      e4m3-down     N_critical=none<=N  crossed=  0/256 rate=0.0000
+  null_pcal_N1e6                 fp64-control  N_critical=none<=N  crossed=  4/256 rate=0.0156
+  null_pcal_N1e6                 nvfp4-down    N_critical=none<=N  crossed=  1/256 rate=0.0039
+  null_pcal_N1e6                 nvfp4-nearest N_critical=none<=N  crossed=  7/256 rate=0.0273
+  null_pcal_N1e6                 nvfp4-up      N_critical=12       crossed=256/256 rate=1.0000
+  null_pcal_N1e6                 e4m3-down     N_critical=none<=N  crossed=  3/256 rate=0.0117
+  null_bernoulli_N1e7            fp64-control  N_critical=none<=N  crossed=  3/ 64 rate=0.0469
+  null_bernoulli_N1e7            nvfp4-down    N_critical=none<=N  crossed=  3/ 64 rate=0.0469
+  null_bernoulli_N1e7            nvfp4-nearest N_critical=none<=N  crossed=  3/ 64 rate=0.0469
+  null_bernoulli_N1e7            nvfp4-up      N_critical=none<=N  crossed=  3/ 64 rate=0.0469
+  null_bernoulli_N1e7            e4m3-down     N_critical=none<=N  crossed=  3/ 64 rate=0.0469
+  null_bounded_uniform_N1e7      fp64-control  N_critical=none<=N  crossed=  4/ 64 rate=0.0625
+  null_bounded_uniform_N1e7      nvfp4-down    N_critical=none<=N  crossed=  0/ 64 rate=0.0000
+  null_bounded_uniform_N1e7      nvfp4-nearest N_critical=none<=N  crossed=  5/ 64 rate=0.0781
+  null_bounded_uniform_N1e7      nvfp4-up      N_critical=13       crossed= 64/ 64 rate=1.0000
+  null_bounded_uniform_N1e7      e4m3-down     N_critical=none<=N  crossed=  0/ 64 rate=0.0000
+  null_pcal_N1e7                 fp64-control  N_critical=none<=N  crossed=  2/ 64 rate=0.0312
+  null_pcal_N1e7                 nvfp4-down    N_critical=none<=N  crossed=  1/ 64 rate=0.0156
+  null_pcal_N1e7                 nvfp4-nearest N_critical=none<=N  crossed=  1/ 64 rate=0.0156
+  null_pcal_N1e7                 nvfp4-up      N_critical=9        crossed= 64/ 64 rate=1.0000
+  null_pcal_N1e7                 e4m3-down     N_critical=none<=N  crossed=  1/ 64 rate=0.0156
+
+==============================================================================
+Evidence efficiency: E[log2 wealth] per step, arm vs FP64 control
+==============================================================================
+  null_bernoulli_N1e6            nvfp4-down    drift=-0.20753   ctrl=-0.20753   lost/step=0.00000   lost/wirebit=0.0000 collapse=0.000
+  null_bernoulli_N1e6            nvfp4-nearest drift=-0.20753   ctrl=-0.20753   lost/step=-0.00000  lost/wirebit=-0.0000 collapse=0.000
+  null_bernoulli_N1e6            nvfp4-up      drift=-0.20753   ctrl=-0.20753   lost/step=-0.00000  lost/wirebit=-0.0000 collapse=0.000
+  null_bernoulli_N1e6            e4m3-down     drift=-0.20753   ctrl=-0.20753   lost/step=0.00000   lost/wirebit=0.0000 collapse=0.000
+  null_bounded_uniform_N1e6      nvfp4-down    drift=-0.33347   ctrl=-0.06532   lost/step=0.26816   lost/wirebit=0.0596 collapse=0.000
+  null_bounded_uniform_N1e6      nvfp4-nearest drift=-0.08062   ctrl=-0.06532   lost/step=0.01531   lost/wirebit=0.0034 collapse=0.000
+  null_bounded_uniform_N1e6      nvfp4-up      drift=0.18090    ctrl=-0.06532   lost/step=-0.24622  lost/wirebit=-0.0547 collapse=0.000
+  null_bounded_uniform_N1e6      e4m3-down     drift=-0.13422   ctrl=-0.06532   lost/step=0.06891   lost/wirebit=0.0086 collapse=0.000
+  null_pcal_N1e6                 nvfp4-down    drift=NA         ctrl=-0.27865   lost/step=NA        lost/wirebit=NA collapse=1.000
+  null_pcal_N1e6                 nvfp4-nearest drift=NA         ctrl=-0.27865   lost/step=NA        lost/wirebit=NA collapse=1.000
+  null_pcal_N1e6                 nvfp4-up      drift=0.02069    ctrl=-0.27865   lost/step=-0.29934  lost/wirebit=-0.0665 collapse=0.000
+  null_pcal_N1e6                 e4m3-down     drift=-0.34627   ctrl=-0.27865   lost/step=0.06762   lost/wirebit=0.0085 collapse=0.000
+  null_bernoulli_N1e7            nvfp4-down    drift=-0.20750   ctrl=-0.20749   lost/step=0.00000   lost/wirebit=0.0000 collapse=0.000
+  null_bernoulli_N1e7            nvfp4-nearest drift=-0.20749   ctrl=-0.20749   lost/step=-0.00000  lost/wirebit=-0.0000 collapse=0.000
+  null_bernoulli_N1e7            nvfp4-up      drift=-0.20749   ctrl=-0.20749   lost/step=-0.00000  lost/wirebit=-0.0000 collapse=0.000
+  null_bernoulli_N1e7            e4m3-down     drift=-0.20749   ctrl=-0.20749   lost/step=0.00000   lost/wirebit=0.0000 collapse=0.000
+  null_bounded_uniform_N1e7      nvfp4-down    drift=-0.33343   ctrl=-0.06529   lost/step=0.26814   lost/wirebit=0.0596 collapse=0.000
+  null_bounded_uniform_N1e7      nvfp4-nearest drift=-0.08059   ctrl=-0.06529   lost/step=0.01530   lost/wirebit=0.0034 collapse=0.000
+  null_bounded_uniform_N1e7      nvfp4-up      drift=0.18095    ctrl=-0.06529   lost/step=-0.24623  lost/wirebit=-0.0547 collapse=0.000
+  null_bounded_uniform_N1e7      e4m3-down     drift=-0.13419   ctrl=-0.06529   lost/step=0.06890   lost/wirebit=0.0086 collapse=0.000
+  null_pcal_N1e7                 nvfp4-down    drift=NA         ctrl=-0.27866   lost/step=NA        lost/wirebit=NA collapse=1.000
+  null_pcal_N1e7                 nvfp4-nearest drift=NA         ctrl=-0.27866   lost/step=NA        lost/wirebit=NA collapse=1.000
+  null_pcal_N1e7                 nvfp4-up      drift=0.02068    ctrl=-0.27866   lost/step=-0.29934  lost/wirebit=-0.0665 collapse=0.000
+  null_pcal_N1e7                 e4m3-down     drift=-0.34628   ctrl=-0.27866   lost/step=0.06762   lost/wirebit=0.0085 collapse=0.000
+  alt_bernoulli_p0.60            nvfp4-down    drift=-0.04904   ctrl=-0.04904   lost/step=0.00000   lost/wirebit=0.0000 collapse=0.000
+  alt_bernoulli_p0.60            nvfp4-nearest drift=-0.04904   ctrl=-0.04904   lost/step=-0.00000  lost/wirebit=-0.0000 collapse=0.000
+  alt_bernoulli_p0.60            nvfp4-up      drift=-0.04904   ctrl=-0.04904   lost/step=-0.00000  lost/wirebit=-0.0000 collapse=0.000
+  alt_bernoulli_p0.60            e4m3-down     drift=-0.04904   ctrl=-0.04904   lost/step=0.00000   lost/wirebit=0.0000 collapse=0.000
+  alt_bernoulli_p0.75            nvfp4-down    drift=0.18867    ctrl=0.18867    lost/step=0.00000   lost/wirebit=0.0000 collapse=0.000
+  alt_bernoulli_p0.75            nvfp4-nearest drift=0.18867    ctrl=0.18867    lost/step=0.00000   lost/wirebit=0.0000 collapse=0.000
+  alt_bernoulli_p0.75            nvfp4-up      drift=0.18867    ctrl=0.18867    lost/step=0.00000   lost/wirebit=0.0000 collapse=0.000
+  alt_bernoulli_p0.75            e4m3-down     drift=0.18867    ctrl=0.18867    lost/step=0.00000   lost/wirebit=0.0000 collapse=0.000
+  alt_bounded_uniform_mu0.25     nvfp4-down    drift=-0.12059   ctrl=0.14227    lost/step=0.26286   lost/wirebit=0.0584 collapse=0.000
+  alt_bounded_uniform_mu0.25     nvfp4-nearest drift=0.12775    ctrl=0.14227    lost/step=0.01452   lost/wirebit=0.0032 collapse=0.000
+  alt_bounded_uniform_mu0.25     nvfp4-up      drift=0.38521    ctrl=0.14227    lost/step=-0.24294  lost/wirebit=-0.0540 collapse=0.000
+  alt_bounded_uniform_mu0.25     e4m3-down     drift=0.07519    ctrl=0.14227    lost/step=0.06708   lost/wirebit=0.0084 collapse=0.000
+  alt_bounded_uniform_mu0.50     nvfp4-down    drift=0.01789    ctrl=0.31221    lost/step=0.29432   lost/wirebit=0.0654 collapse=0.000
+  alt_bounded_uniform_mu0.50     nvfp4-nearest drift=0.29425    ctrl=0.31221    lost/step=0.01795   lost/wirebit=0.0040 collapse=0.000
+  alt_bounded_uniform_mu0.50     nvfp4-up      drift=0.58155    ctrl=0.31221    lost/step=-0.26934  lost/wirebit=-0.0599 collapse=0.000
+  alt_bounded_uniform_mu0.50     e4m3-down     drift=0.23783    ctrl=0.31221    lost/step=0.07437   lost/wirebit=0.0093 collapse=0.000
+  alt_pcal_theta0.50             nvfp4-down    drift=NA         ctrl=0.10365    lost/step=NA        lost/wirebit=NA collapse=1.000
+  alt_pcal_theta0.50             nvfp4-nearest drift=NA         ctrl=0.10365    lost/step=NA        lost/wirebit=NA collapse=1.000
+  alt_pcal_theta0.50             nvfp4-up      drift=0.49355    ctrl=0.10365    lost/step=-0.38990  lost/wirebit=-0.0866 collapse=0.000
+  alt_pcal_theta0.50             e4m3-down     drift=0.03681    ctrl=0.10365    lost/step=0.06684   lost/wirebit=0.0084 collapse=0.000
+
+wall 134.9s | loadavg end 12.10 11.10 10.09 | wrote results to /home/caseydigennaro/fleet-handoff/data/sequential-quantized/results

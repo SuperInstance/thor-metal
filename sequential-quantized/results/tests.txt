@@ -1,0 +1,10 @@
+PASS test_vec_matches_exact_nvfp4 (5 streams x 3 policies, 0 diffs)
+PASS test_vec_matches_exact_e4m3 (3 policies, 0 diffs)
+PASS test_transport_codec_parity (20 blocks x 3 eps, bit-identical)
+PASS test_pointwise_order (down <= raw <= up; block product down <= raw)
+  null mean bernoulli        1.00171
+  null mean bounded_uniform  1.00022
+  null mean pcal             1.00078
+PASS test_null_means
+PASS test_seqe_guard_parity (80 streams; rejection step identical)
+ALL TESTS PASSED
