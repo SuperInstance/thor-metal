@@ -1,0 +1,17 @@
+{
+  "mode": "managed_prefetch_roundtrip",
+  "bytes": 1073741824,
+  "seed": 12345,
+  "alloc_ms": 4.85633,
+  "alloc_err": "none",
+  "device": {"name": "NVIDIA Thor", "cc_major": 11, "cc_minor": 0, "ecc_enabled": 0, "concurrentManagedAccess": 1, "pageableMemoryAccess": 1, "pageableMemoryAccessUsesHostPageTables": 1, "unifiedAddressing": 1, "integrated": 1, "canMapHostMemory": 1, "managedMemory": 1},
+  "ptr": {"hostPtr": "0xfffd40000000", "devicePtr": "0xfffd40000000", "equal": true, "kernel_seen_ptr": "0xfffd40000000", "mem_type": 3},
+  "flip_spec": [[536870912, 7]],
+  "expected_mismatch_words": 1,
+  "fill": {"ms": 728.79, "err": "none", "getlast": "none"},
+  "baseline": {"gpu_mismatches": 0, "gpu_first_bad": 18446744073709551615, "gpu_checksum_xor": 184067787, "gpu_checksum_sum": 576441270805636775, "cpu_mismatches": 0, "verify_err": "none", "sync_err": "none"},
+  "prefetch": {"to_host_ms": 0, "to_host_err": "none", "to_device_ms": 1.54205, "to_device_err": "none"},
+  "range_attrs": {"last_prefetch_location": -2, "accessed_by_mask": -2, "loc_err": "none", "mask_err": "none"},
+  "flip": {"ms": 0.000749998, "err": "none", "getlast_after_flip": "none"},
+  "after_flip": {"gpu_mismatches": 1, "gpu_first_bad": 134217728, "gpu_checksum_xor": 184067659, "gpu_checksum_sum": 576441270805636647, "gpu_verify_ms": 938.921, "cpu_mismatches": 1, "cpu_first_bad": 134217728, "cpu_memcmp_bytes_diff": -1, "cpu_verify_ms": 207.159, "verify_err": "none", "sync_err": "none"}
+}

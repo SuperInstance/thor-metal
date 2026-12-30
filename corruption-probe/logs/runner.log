@@ -1,0 +1,56 @@
+dmesg source: sudo -n dmesg (1779 baseline lines)
+ECC snapshot before:
+    ECC Mode
+        Current                                        : N/A
+        Pending                                        : N/A
+    ECC Errors
+        Volatile
+            SRAM Correctable                           : N/A
+            SRAM Uncorrectable Parity                  : N/A
+            SRAM Uncorrectable SEC-DED                 : N/A
+            DRAM Correctable                           : N/A
+            DRAM Uncorrectable                         : N/A
+        Aggregate
+            SRAM Correctable                           : N/A
+            SRAM Uncorrectable Parity                  : N/A
+            SRAM Uncorrectable SEC-DED                 : N/A
+            DRAM Correctable                           : N/A
+            DRAM Uncorrectable                         : N/A
+            SRAM Threshold Exceeded                    : N/A
+        Aggregate Uncorrectable SRAM Sources
+            SRAM L2                                    : N/A
+            SRAM SM                                    : N/A
+            SRAM Microcontroller                       : N/A
+            SRAM PCIE                                  : N/A
+            SRAM Other                                 : N/A
+        Channel Repair Pending                         : N/A
+        TPC Repair Pending                             : N/A
+        Unrepairable Memory                            : N/A
+    Retired Pages
+        Single Bit ECC                                 : N/A
+        Double Bit ECC                                 : N/A
+        Pending Page Blacklist                         : N/A
+EDAC snapshot: no /sys/devices/system/edac/mc/mc*/ *_count files
+[control_managed_nofault] rc=0 wall=0.51s flips=0 exp_words=0 gpu_mis=0 cpu_mis=0 err=none dmesg_new=0 xid=[]
+[control_device_nofault] rc=0 wall=0.66s flips=0 exp_words=0 gpu_mis=0 cpu_mis=0 err=none dmesg_new=0 xid=[]
+[control_host_malloc_nofault] rc=0 wall=0.53s flips=0 exp_words=0 gpu_mis=0 cpu_mis=0 err=none dmesg_new=0 xid=[]
+[mgr_single_head] rc=0 wall=0.48s flips=1 exp_words=1 gpu_mis=1 cpu_mis=1 err=none dmesg_new=0 xid=[]
+[mgr_single_mid] rc=0 wall=0.48s flips=1 exp_words=1 gpu_mis=1 cpu_mis=1 err=none dmesg_new=0 xid=[]
+[mgr_single_tail] rc=0 wall=0.52s flips=1 exp_words=1 gpu_mis=1 cpu_mis=1 err=none dmesg_new=0 xid=[]
+[mgr_multibit_sameword] rc=0 wall=0.73s flips=4 exp_words=1 gpu_mis=1 cpu_mis=1 err=none dmesg_new=0 xid=[]
+[mgr_multibit_spread8] rc=0 wall=0.54s flips=8 exp_words=8 gpu_mis=8 cpu_mis=8 err=none dmesg_new=0 xid=[]
+[mgr_multibit_mixed] rc=0 wall=0.70s flips=3 exp_words=3 gpu_mis=3 cpu_mis=3 err=none dmesg_new=0 xid=[]
+[pf_host_single_mid] rc=0 wall=0.58s flips=1 exp_words=1 gpu_mis=1 cpu_mis=1 err=none dmesg_new=0 xid=[]
+[pf_host_multibit_spread8] rc=0 wall=0.54s flips=8 exp_words=8 gpu_mis=8 cpu_mis=8 err=none dmesg_new=0 xid=[]
+[pf_roundtrip_single_mid] rc=0 wall=0.50s flips=1 exp_words=1 gpu_mis=1 cpu_mis=1 err=none dmesg_new=0 xid=[]
+[pf_roundtrip_multibit_spread8] rc=0 wall=0.55s flips=8 exp_words=8 gpu_mis=8 cpu_mis=8 err=none dmesg_new=0 xid=[]
+[dev_control_single_mid] rc=0 wall=0.65s flips=1 exp_words=1 gpu_mis=1 cpu_mis=1 err=none dmesg_new=0 xid=[]
+[dev_control_multibit_spread8] rc=0 wall=0.64s flips=8 exp_words=8 gpu_mis=8 cpu_mis=8 err=none dmesg_new=0 xid=[]
+[host_malloc_single_mid] rc=0 wall=0.68s flips=1 exp_words=1 gpu_mis=1 cpu_mis=1 err=none dmesg_new=0 xid=[]
+[host_malloc_multibit_spread8] rc=0 wall=0.61s flips=8 exp_words=8 gpu_mis=8 cpu_mis=8 err=none dmesg_new=0 xid=[]
+[host_reg_single_mid] rc=0 wall=0.69s flips=1 exp_words=1 gpu_mis=1 cpu_mis=1 err=none dmesg_new=0 xid=[]
+[host_reg_multibit_spread8] rc=0 wall=0.61s flips=8 exp_words=8 gpu_mis=8 cpu_mis=8 err=none dmesg_new=0 xid=[]
+[mgr_1g_single_mid] rc=0 wall=3.35s flips=1 exp_words=1 gpu_mis=1 cpu_mis=1 err=none dmesg_new=0 xid=[]
+[mgr_1g_multibit_spread8] rc=0 wall=3.35s flips=8 exp_words=8 gpu_mis=8 cpu_mis=8 err=none dmesg_new=0 xid=[]
+[pf_roundtrip_1g_single_mid] rc=0 wall=3.33s flips=1 exp_words=1 gpu_mis=1 cpu_mis=1 err=none dmesg_new=0 xid=[]
+[dev_256m_control_single_mid] rc=0 wall=1.23s flips=1 exp_words=1 gpu_mis=1 cpu_mis=1 err=none dmesg_new=0 xid=[]

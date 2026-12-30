@@ -1,0 +1,4 @@
+before:
+no /sys/devices/system/edac/mc/mc*/ *_count files
+after:
+no /sys/devices/system/edac/mc/mc*/ *_count files
