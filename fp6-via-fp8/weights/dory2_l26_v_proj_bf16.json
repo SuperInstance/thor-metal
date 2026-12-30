@@ -1,0 +1,18 @@
+{
+ "key": "model.layers.26.mixer.v_proj.weight",
+ "shard": "model-00001-of-00002.safetensors",
+ "dtype": "BF16",
+ "shape": [
+  1024,
+  3072
+ ],
+ "absmax": 0.271484375,
+ "rms": 0.02511542532318157,
+ "std": 0.025115421041846275,
+ "min": -0.263671875,
+ "max": 0.271484375,
+ "raw_bf16_sha256": "842a1327fa727fa727b8c2119091094967bb1647b542099bbf5474946b4309d3",
+ "f32_file": "weights/dory2_l26_v_proj_bf16.f32",
+ "f32_sha256": "053dc639bccf074222603de8d9ae3f40721b2e7682cbe6e3eaae7775524d7d13",
+ "note": "Values are the high 16 bits of float32; exact in f32."
+}

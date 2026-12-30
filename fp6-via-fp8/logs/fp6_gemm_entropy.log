@@ -1,0 +1,12 @@
+# device=NVIDIA Thor cc=11.0 SMs=20 cublasLt=131100 omp_threads=14 load=8.56
+RESULT entropy phase=0 slot=0 name=fp6_e2m3_embedded      ms_median=1.01850 tflops=134.9 ms_min=0.95018 ms_max=1.11289 load=5.48
+RESULT entropy phase=0 slot=1 name=fp8_native_U1          ms_median=1.17033 tflops=117.4 ms_min=1.15634 ms_max=1.38739 load=5.48
+RESULT entropy phase=0 slot=2 name=fp8_native_const_1.0   ms_median=0.91905 tflops=149.5 ms_min=0.89528 ms_max=1.13065 load=5.48
+RESULT entropy phase=0 slot=3 name=fp8_native_U1_dup      ms_median=1.22961 tflops=111.8 ms_min=1.10907 ms_max=1.38579 load=5.48
+RESULT entropy_ratio phase=0 embedded_over_native_U1=0.8703 const_over_native_U1=0.7853 dup_over_native_U1=1.0507
+RESULT entropy phase=1 slot=0 name=fp6_e2m3_embedded      ms_median=1.16869 tflops=117.6 ms_min=1.02897 ms_max=1.40255 load=5.37
+RESULT entropy phase=1 slot=1 name=fp8_native_U1          ms_median=0.96552 tflops=142.3 ms_min=0.94763 ms_max=1.37201 load=5.37
+RESULT entropy phase=1 slot=2 name=fp8_native_const_1.0   ms_median=0.92050 tflops=149.3 ms_min=0.90911 ms_max=1.13433 load=5.37
+RESULT entropy phase=1 slot=3 name=fp8_native_U1_dup      ms_median=1.22996 tflops=111.7 ms_min=1.15438 ms_max=1.40034 load=5.37
+RESULT entropy_ratio phase=1 embedded_over_native_U1=1.2104 const_over_native_U1=0.9534 dup_over_native_U1=1.2739
+FP6_GEMM_DONE

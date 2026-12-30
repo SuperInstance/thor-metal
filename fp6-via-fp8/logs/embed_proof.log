@@ -1,0 +1,72 @@
+# EMBED PROOF fmt=E2M3 ebits=2 mbits=3 bias=1 maxnorm=7.5000 minnorm=1.0000 mindenorm=0.1250
+  E2M3 code=0x00 sign=0 exp=0 mant=0 v=             0 e4m3=0x00 back=             0 rt=0x00 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x01 sign=0 exp=0 mant=1 v=         0.125 e4m3=0x20 back=         0.125 rt=0x01 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x02 sign=0 exp=0 mant=2 v=          0.25 e4m3=0x28 back=          0.25 rt=0x02 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x03 sign=0 exp=0 mant=3 v=         0.375 e4m3=0x2c back=         0.375 rt=0x03 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x04 sign=0 exp=0 mant=4 v=           0.5 e4m3=0x30 back=           0.5 rt=0x04 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x05 sign=0 exp=0 mant=5 v=         0.625 e4m3=0x32 back=         0.625 rt=0x05 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x06 sign=0 exp=0 mant=6 v=          0.75 e4m3=0x34 back=          0.75 rt=0x06 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x07 sign=0 exp=0 mant=7 v=         0.875 e4m3=0x36 back=         0.875 rt=0x07 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x08 sign=0 exp=1 mant=0 v=             1 e4m3=0x38 back=             1 rt=0x08 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x09 sign=0 exp=1 mant=1 v=         1.125 e4m3=0x39 back=         1.125 rt=0x09 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x0a sign=0 exp=1 mant=2 v=          1.25 e4m3=0x3a back=          1.25 rt=0x0a nv=1 embed=1 rt_ok=1
+  E2M3 code=0x0b sign=0 exp=1 mant=3 v=         1.375 e4m3=0x3b back=         1.375 rt=0x0b nv=1 embed=1 rt_ok=1
+  E2M3 code=0x0c sign=0 exp=1 mant=4 v=           1.5 e4m3=0x3c back=           1.5 rt=0x0c nv=1 embed=1 rt_ok=1
+  E2M3 code=0x0d sign=0 exp=1 mant=5 v=         1.625 e4m3=0x3d back=         1.625 rt=0x0d nv=1 embed=1 rt_ok=1
+  E2M3 code=0x0e sign=0 exp=1 mant=6 v=          1.75 e4m3=0x3e back=          1.75 rt=0x0e nv=1 embed=1 rt_ok=1
+  E2M3 code=0x0f sign=0 exp=1 mant=7 v=         1.875 e4m3=0x3f back=         1.875 rt=0x0f nv=1 embed=1 rt_ok=1
+  E2M3 code=0x10 sign=0 exp=2 mant=0 v=             2 e4m3=0x40 back=             2 rt=0x10 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x11 sign=0 exp=2 mant=1 v=          2.25 e4m3=0x41 back=          2.25 rt=0x11 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x12 sign=0 exp=2 mant=2 v=           2.5 e4m3=0x42 back=           2.5 rt=0x12 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x13 sign=0 exp=2 mant=3 v=          2.75 e4m3=0x43 back=          2.75 rt=0x13 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x14 sign=0 exp=2 mant=4 v=             3 e4m3=0x44 back=             3 rt=0x14 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x15 sign=0 exp=2 mant=5 v=          3.25 e4m3=0x45 back=          3.25 rt=0x15 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x16 sign=0 exp=2 mant=6 v=           3.5 e4m3=0x46 back=           3.5 rt=0x16 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x17 sign=0 exp=2 mant=7 v=          3.75 e4m3=0x47 back=          3.75 rt=0x17 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x18 sign=0 exp=3 mant=0 v=             4 e4m3=0x48 back=             4 rt=0x18 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x19 sign=0 exp=3 mant=1 v=           4.5 e4m3=0x49 back=           4.5 rt=0x19 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x1a sign=0 exp=3 mant=2 v=             5 e4m3=0x4a back=             5 rt=0x1a nv=1 embed=1 rt_ok=1
+  E2M3 code=0x1b sign=0 exp=3 mant=3 v=           5.5 e4m3=0x4b back=           5.5 rt=0x1b nv=1 embed=1 rt_ok=1
+  E2M3 code=0x1c sign=0 exp=3 mant=4 v=             6 e4m3=0x4c back=             6 rt=0x1c nv=1 embed=1 rt_ok=1
+  E2M3 code=0x1d sign=0 exp=3 mant=5 v=           6.5 e4m3=0x4d back=           6.5 rt=0x1d nv=1 embed=1 rt_ok=1
+  E2M3 code=0x1e sign=0 exp=3 mant=6 v=             7 e4m3=0x4e back=             7 rt=0x1e nv=1 embed=1 rt_ok=1
+  E2M3 code=0x1f sign=0 exp=3 mant=7 v=           7.5 e4m3=0x4f back=           7.5 rt=0x1f nv=1 embed=1 rt_ok=1
+  E2M3 code=0x20 sign=1 exp=0 mant=0 v=            -0 e4m3=0x80 back=            -0 rt=0x20 nv=1 embed=1 rt_ok=1
+EMBED_RESULT fmt=E2M3 codes=64 nonzero_positive_magnitudes=31 distinct_magnitudes_incl_zero=32 min=-7.5 max=7.5 nv_decode_agree=64 exact_embed=64 exact_roundtrip=64 failures=0
+# EMBED PROOF fmt=E3M2 ebits=3 mbits=2 bias=3 maxnorm=28.0000 minnorm=0.2500 mindenorm=0.0625
+  E3M2 code=0x00 sign=0 exp=0 mant=0 v=             0 e4m3=0x00 back=             0 rt=0x00 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x01 sign=0 exp=0 mant=1 v=        0.0625 e4m3=0x18 back=        0.0625 rt=0x01 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x02 sign=0 exp=0 mant=2 v=         0.125 e4m3=0x20 back=         0.125 rt=0x02 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x03 sign=0 exp=0 mant=3 v=        0.1875 e4m3=0x24 back=        0.1875 rt=0x03 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x04 sign=0 exp=1 mant=0 v=          0.25 e4m3=0x28 back=          0.25 rt=0x04 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x05 sign=0 exp=1 mant=1 v=        0.3125 e4m3=0x2a back=        0.3125 rt=0x05 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x06 sign=0 exp=1 mant=2 v=         0.375 e4m3=0x2c back=         0.375 rt=0x06 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x07 sign=0 exp=1 mant=3 v=        0.4375 e4m3=0x2e back=        0.4375 rt=0x07 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x08 sign=0 exp=2 mant=0 v=           0.5 e4m3=0x30 back=           0.5 rt=0x08 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x09 sign=0 exp=2 mant=1 v=         0.625 e4m3=0x32 back=         0.625 rt=0x09 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x0a sign=0 exp=2 mant=2 v=          0.75 e4m3=0x34 back=          0.75 rt=0x0a nv=1 embed=1 rt_ok=1
+  E3M2 code=0x0b sign=0 exp=2 mant=3 v=         0.875 e4m3=0x36 back=         0.875 rt=0x0b nv=1 embed=1 rt_ok=1
+  E3M2 code=0x0c sign=0 exp=3 mant=0 v=             1 e4m3=0x38 back=             1 rt=0x0c nv=1 embed=1 rt_ok=1
+  E3M2 code=0x0d sign=0 exp=3 mant=1 v=          1.25 e4m3=0x3a back=          1.25 rt=0x0d nv=1 embed=1 rt_ok=1
+  E3M2 code=0x0e sign=0 exp=3 mant=2 v=           1.5 e4m3=0x3c back=           1.5 rt=0x0e nv=1 embed=1 rt_ok=1
+  E3M2 code=0x0f sign=0 exp=3 mant=3 v=          1.75 e4m3=0x3e back=          1.75 rt=0x0f nv=1 embed=1 rt_ok=1
+  E3M2 code=0x10 sign=0 exp=4 mant=0 v=             2 e4m3=0x40 back=             2 rt=0x10 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x11 sign=0 exp=4 mant=1 v=           2.5 e4m3=0x42 back=           2.5 rt=0x11 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x12 sign=0 exp=4 mant=2 v=             3 e4m3=0x44 back=             3 rt=0x12 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x13 sign=0 exp=4 mant=3 v=           3.5 e4m3=0x46 back=           3.5 rt=0x13 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x14 sign=0 exp=5 mant=0 v=             4 e4m3=0x48 back=             4 rt=0x14 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x15 sign=0 exp=5 mant=1 v=             5 e4m3=0x4a back=             5 rt=0x15 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x16 sign=0 exp=5 mant=2 v=             6 e4m3=0x4c back=             6 rt=0x16 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x17 sign=0 exp=5 mant=3 v=             7 e4m3=0x4e back=             7 rt=0x17 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x18 sign=0 exp=6 mant=0 v=             8 e4m3=0x50 back=             8 rt=0x18 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x19 sign=0 exp=6 mant=1 v=            10 e4m3=0x52 back=            10 rt=0x19 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x1a sign=0 exp=6 mant=2 v=            12 e4m3=0x54 back=            12 rt=0x1a nv=1 embed=1 rt_ok=1
+  E3M2 code=0x1b sign=0 exp=6 mant=3 v=            14 e4m3=0x56 back=            14 rt=0x1b nv=1 embed=1 rt_ok=1
+  E3M2 code=0x1c sign=0 exp=7 mant=0 v=            16 e4m3=0x58 back=            16 rt=0x1c nv=1 embed=1 rt_ok=1
+  E3M2 code=0x1d sign=0 exp=7 mant=1 v=            20 e4m3=0x5a back=            20 rt=0x1d nv=1 embed=1 rt_ok=1
+  E3M2 code=0x1e sign=0 exp=7 mant=2 v=            24 e4m3=0x5c back=            24 rt=0x1e nv=1 embed=1 rt_ok=1
+  E3M2 code=0x1f sign=0 exp=7 mant=3 v=            28 e4m3=0x5e back=            28 rt=0x1f nv=1 embed=1 rt_ok=1
+  E3M2 code=0x20 sign=1 exp=0 mant=0 v=            -0 e4m3=0x80 back=            -0 rt=0x20 nv=1 embed=1 rt_ok=1
+EMBED_RESULT fmt=E3M2 codes=64 nonzero_positive_magnitudes=31 distinct_magnitudes_incl_zero=32 min=-28 max=28 nv_decode_agree=64 exact_embed=64 exact_roundtrip=64 failures=0
+QUANT_CHECK samples=2000000 fmt=E2M3 mismatches=0 fmt=E3M2 mismatches=0
+EMBED_VERDICT EXACT total_failures=0

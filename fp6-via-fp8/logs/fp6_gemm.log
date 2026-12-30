@@ -1,0 +1,26 @@
+# device=NVIDIA Thor cc=11.0 SMs=20 cublasLt=131100 omp_threads=14 load=4.83
+# real weights: n=3145728 normalized by absmax=0.271484375
+RESULT gemm fmt=E2M3 case=synth_U1_256x512x2048            M=256  N=512   K=2048  algos=8 errRMS=2.0953e-03 errMax=3.1250e-02 refRMS=1.5208e+01 relErrRMS=1.3778e-04 errRMS_vs_orig=1.3387e+00 errMax_vs_orig=5.7968e+00 relErrRMS_vs_orig=8.8694e-02 load=4.83
+RESULT gemm fmt=E3M2 case=synth_U1_256x512x2048            M=256  N=512   K=2048  algos=8 errRMS=3.3370e-03 errMax=3.1250e-02 refRMS=1.5166e+01 relErrRMS=2.2003e-04 errRMS_vs_orig=1.0560e+00 errMax_vs_orig=4.8282e+00 relErrRMS_vs_orig=6.9966e-02 load=4.83
+RESULT gemm fmt=E2M3 case=synth_U1_256x1024x4096           M=256  N=1024  K=4096  algos=8 errRMS=4.1822e-03 errMax=3.1250e-02 refRMS=2.1538e+01 relErrRMS=1.9418e-04 errRMS_vs_orig=1.8906e+00 errMax_vs_orig=8.6015e+00 relErrRMS_vs_orig=8.8464e-02 load=4.83
+RESULT gemm fmt=E3M2 case=synth_U1_256x1024x4096           M=256  N=1024  K=4096  algos=8 errRMS=4.6214e-03 errMax=3.1250e-02 refRMS=2.1472e+01 relErrRMS=2.1523e-04 errRMS_vs_orig=1.4937e+00 errMax_vs_orig=7.2932e+00 relErrRMS_vs_orig=6.9891e-02 load=4.83
+RESULT gemm fmt=E2M3 case=synth_U16_256x512x512            M=256  N=512   K=512   algos=8 errRMS=1.8150e-01 errMax=1.6562e+00 refRMS=8.7407e+02 relErrRMS=2.0765e-04 errRMS_vs_orig=1.1475e+03 errMax_vs_orig=4.7642e+03 relErrRMS_vs_orig=5.9614e-01 load=4.83
+RESULT gemm fmt=E3M2 case=synth_U16_256x512x512            M=256  N=512   K=512   algos=8 errRMS=4.0081e-01 errMax=3.0742e+00 refRMS=1.9325e+03 relErrRMS=2.0740e-04 errRMS_vs_orig=1.2921e+02 errMax_vs_orig=5.9028e+02 relErrRMS_vs_orig=6.7125e-02 load=4.83
+RESULT gemm fmt=E2M3 case=real_vproj_L26_M128              M=128  N=1024  K=3072  algos=8 errRMS=0.0000e+00 errMax=0.0000e+00 refRMS=3.1731e+00 relErrRMS=0.0000e+00 errRMS_vs_orig=1.1688e+00 errMax_vs_orig=5.1142e+00 relErrRMS_vs_orig=3.9556e-01 load=4.77
+RESULT gemm fmt=E3M2 case=real_vproj_L26_M128              M=128  N=1024  K=3072  algos=8 errRMS=2.6473e-04 errMax=3.9062e-03 refRMS=3.0158e+00 relErrRMS=8.7782e-05 errRMS_vs_orig=5.9831e-01 errMax_vs_orig=2.8742e+00 relErrRMS_vs_orig=2.0250e-01 load=4.77
+RESULT gemm fmt=E2M3 case=real_vproj_L26_M128_alpha_only   M=128  N=1024  K=3072  algos=8 errRMS=0.0000e+00 errMax=0.0000e+00 refRMS=3.1731e+00 relErrRMS=0.0000e+00 errRMS_vs_orig=1.1688e+00 errMax_vs_orig=5.1142e+00 relErrRMS_vs_orig=3.9556e-01 load=4.77
+RESULT gemm fmt=E3M2 case=real_vproj_L26_M128_alpha_only   M=128  N=1024  K=3072  algos=8 errRMS=2.6473e-04 errMax=3.9062e-03 refRMS=3.0158e+00 relErrRMS=8.7782e-05 errRMS_vs_orig=5.9831e-01 errMax_vs_orig=2.8742e+00 relErrRMS_vs_orig=2.0250e-01 load=4.77
+# bench M=2048 N=2048 K=2048 algos=8 ws=100663296 bytesA=4194304 bytesB=4194304 D_bytes=8388608 (one Fp8Gemm object reused for all 4 modes)
+RESULT scale_path_check M=2048 N=2048 K=2048 scalar1.0_vs_alpha_only_bit_diffs=0 / 4194304
+RESULT bench M=2048 N=2048 K=2048 mode=fp6_e2m3_via_fp8   ms_median=0.05666 tflops=303.2 ms_min=0.05546 ms_max=0.06402 load=5.19
+RESULT bench M=2048 N=2048 K=2048 mode=fp6_e3m2_via_fp8   ms_median=0.05738 tflops=299.4 ms_min=0.05550 ms_max=0.06776 load=5.19
+RESULT bench M=2048 N=2048 K=2048 mode=fp8_native         ms_median=0.05758 tflops=298.4 ms_min=0.05560 ms_max=0.06419 load=5.19
+RESULT bench M=2048 N=2048 K=2048 mode=fp8_native_dup_control ms_median=0.05680 tflops=302.4 ms_min=0.05560 ms_max=0.06361 load=5.19
+RESULT bench_ratio M=2048 N=2048 K=2048 e2m3_via_fp8_over_fp8_native_median=0.9966 [min=0.8640 max=1.1375] e3m2_via_fp8_over_fp8_native_median=0.9918 [min=0.8840 max=1.2188] NULL_CONTROL_dup_native_over_native_median=0.9845 [min=0.8910 max=1.1411] (15 interleaved rounds) load=5.19
+# bench M=4096 N=4096 K=4096 algos=8 ws=100663296 bytesA=16777216 bytesB=16777216 D_bytes=33554432 (one Fp8Gemm object reused for all 4 modes)
+RESULT bench M=4096 N=4096 K=4096 mode=fp6_e2m3_via_fp8   ms_median=0.80254 tflops=171.3 ms_min=0.76610 ms_max=0.95916 load=4.66
+RESULT bench M=4096 N=4096 K=4096 mode=fp6_e3m2_via_fp8   ms_median=0.80768 tflops=170.2 ms_min=0.76862 ms_max=1.17858 load=4.66
+RESULT bench M=4096 N=4096 K=4096 mode=fp8_native         ms_median=1.18074 tflops=116.4 ms_min=0.78824 ms_max=1.49690 load=4.66
+RESULT bench M=4096 N=4096 K=4096 mode=fp8_native_dup_control ms_median=0.98032 tflops=140.2 ms_min=0.79328 ms_max=1.51030 load=4.66
+RESULT bench_ratio M=4096 N=4096 K=4096 e2m3_via_fp8_over_fp8_native_median=0.7863 [min=0.5499 max=1.1464] e3m2_via_fp8_over_fp8_native_median=0.7786 [min=0.5201 max=1.4811] NULL_CONTROL_dup_native_over_native_median=0.9917 [min=0.5482 max=1.8523] (15 interleaved rounds) load=4.66
+FP6_GEMM_DONE

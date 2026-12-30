@@ -1,0 +1,15 @@
+# device=NVIDIA Thor cc=11.0 SMs=20 cublasLt=131100 omp_threads=14 load=17.30
+# bench M=2048 N=2048 K=2048 algos=8 ws=100663296 bytesA=4194304 bytesB=4194304 D_bytes=8388608 (one Fp8Gemm object reused for all 3 modes)
+RESULT scale_path_check M=2048 N=2048 K=2048 scalar1.0_vs_alpha_only_bit_diffs=0 / 4194304
+RESULT bench M=2048 N=2048 K=2048 mode=fp6_e2m3_via_fp8   ms_median=0.05754 tflops=298.6 ms_min=0.05584 ms_max=0.61038 load=16.24
+RESULT bench M=2048 N=2048 K=2048 mode=fp6_e3m2_via_fp8   ms_median=0.05723 tflops=300.2 ms_min=0.05548 ms_max=0.06375 load=16.24
+RESULT bench M=2048 N=2048 K=2048 mode=fp8_native         ms_median=0.05665 tflops=303.3 ms_min=0.05568 ms_max=0.06408 load=16.24
+RESULT bench M=2048 N=2048 K=2048 mode=fp8_native_dup_control ms_median=0.05676 tflops=302.7 ms_min=0.05566 ms_max=0.06355 load=16.24
+RESULT bench_ratio M=2048 N=2048 K=2048 e2m3_via_fp8_over_fp8_native_median=1.0055 [min=0.8908 max=10.8463] e3m2_via_fp8_over_fp8_native_median=0.9995 [min=0.8657 max=1.1450] NULL_CONTROL_dup_native_over_native_median=1.0002 [min=0.8905 max=1.0992] (15 interleaved rounds) load=16.24
+# bench M=4096 N=4096 K=4096 algos=8 ws=100663296 bytesA=16777216 bytesB=16777216 D_bytes=33554432 (one Fp8Gemm object reused for all 3 modes)
+RESULT bench M=4096 N=4096 K=4096 mode=fp6_e2m3_via_fp8   ms_median=0.81305 tflops=169.0 ms_min=0.76974 ms_max=1.17475 load=6.36
+RESULT bench M=4096 N=4096 K=4096 mode=fp6_e3m2_via_fp8   ms_median=0.82039 tflops=167.5 ms_min=0.77209 ms_max=1.20182 load=6.36
+RESULT bench M=4096 N=4096 K=4096 mode=fp8_native         ms_median=1.18606 tflops=115.9 ms_min=0.77207 ms_max=1.49754 load=6.36
+RESULT bench M=4096 N=4096 K=4096 mode=fp8_native_dup_control ms_median=0.81827 tflops=168.0 ms_min=0.77596 ms_max=1.50044 load=6.36
+RESULT bench_ratio M=4096 N=4096 K=4096 e2m3_via_fp8_over_fp8_native_median=0.6813 [min=0.5168 max=1.5216] e3m2_via_fp8_over_fp8_native_median=0.7776 [min=0.5166 max=1.1718] NULL_CONTROL_dup_native_over_native_median=0.9870 [min=0.5371 max=1.6684] (15 interleaved rounds) load=6.36
+FP6_GEMM_DONE

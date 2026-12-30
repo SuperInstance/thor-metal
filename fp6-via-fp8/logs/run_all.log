@@ -1,0 +1,178 @@
+=== environment ===
+Linux thor 6.8.12-1029-tegra #1 SMP PREEMPT Thu Nov 12 22:18:33 PST 2026 aarch64 aarch64 aarch64 GNU/Linux
+Cuda compilation tools, release 13.5, V13.5.79
+Build cuda_13.5.r13.5/compiler.39514324_0
+NVIDIA Thor, 595.113, 59, 97 %
+loadavg: 5.97 9.52 15.13 2/1864 212376
+=== build ===
+embed_proof.cu(47): warning #177-D: variable "seen" was declared but never referenced
+      bool seen[64] = {false};
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+embed_proof.cu(42): warning #550-D: variable "summary_distinct" was set but never used
+    int summary_distinct[2] = {0, 0};
+        ^
+
+embed_proof.cu(47): warning #177-D: variable "seen" was declared but never referenced
+      bool seen[64] = {false};
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+embed_proof.cu(42): warning #550-D: variable "summary_distinct" was set but never used
+    int summary_distinct[2] = {0, 0};
+        ^
+
+=== embed proof ===
+# EMBED PROOF fmt=E2M3 ebits=2 mbits=3 bias=1 maxnorm=7.5000 minnorm=1.0000 mindenorm=0.1250
+  E2M3 code=0x00 sign=0 exp=0 mant=0 v=             0 e4m3=0x00 back=             0 rt=0x00 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x01 sign=0 exp=0 mant=1 v=         0.125 e4m3=0x20 back=         0.125 rt=0x01 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x02 sign=0 exp=0 mant=2 v=          0.25 e4m3=0x28 back=          0.25 rt=0x02 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x03 sign=0 exp=0 mant=3 v=         0.375 e4m3=0x2c back=         0.375 rt=0x03 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x04 sign=0 exp=0 mant=4 v=           0.5 e4m3=0x30 back=           0.5 rt=0x04 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x05 sign=0 exp=0 mant=5 v=         0.625 e4m3=0x32 back=         0.625 rt=0x05 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x06 sign=0 exp=0 mant=6 v=          0.75 e4m3=0x34 back=          0.75 rt=0x06 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x07 sign=0 exp=0 mant=7 v=         0.875 e4m3=0x36 back=         0.875 rt=0x07 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x08 sign=0 exp=1 mant=0 v=             1 e4m3=0x38 back=             1 rt=0x08 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x09 sign=0 exp=1 mant=1 v=         1.125 e4m3=0x39 back=         1.125 rt=0x09 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x0a sign=0 exp=1 mant=2 v=          1.25 e4m3=0x3a back=          1.25 rt=0x0a nv=1 embed=1 rt_ok=1
+  E2M3 code=0x0b sign=0 exp=1 mant=3 v=         1.375 e4m3=0x3b back=         1.375 rt=0x0b nv=1 embed=1 rt_ok=1
+  E2M3 code=0x0c sign=0 exp=1 mant=4 v=           1.5 e4m3=0x3c back=           1.5 rt=0x0c nv=1 embed=1 rt_ok=1
+  E2M3 code=0x0d sign=0 exp=1 mant=5 v=         1.625 e4m3=0x3d back=         1.625 rt=0x0d nv=1 embed=1 rt_ok=1
+  E2M3 code=0x0e sign=0 exp=1 mant=6 v=          1.75 e4m3=0x3e back=          1.75 rt=0x0e nv=1 embed=1 rt_ok=1
+  E2M3 code=0x0f sign=0 exp=1 mant=7 v=         1.875 e4m3=0x3f back=         1.875 rt=0x0f nv=1 embed=1 rt_ok=1
+  E2M3 code=0x10 sign=0 exp=2 mant=0 v=             2 e4m3=0x40 back=             2 rt=0x10 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x11 sign=0 exp=2 mant=1 v=          2.25 e4m3=0x41 back=          2.25 rt=0x11 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x12 sign=0 exp=2 mant=2 v=           2.5 e4m3=0x42 back=           2.5 rt=0x12 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x13 sign=0 exp=2 mant=3 v=          2.75 e4m3=0x43 back=          2.75 rt=0x13 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x14 sign=0 exp=2 mant=4 v=             3 e4m3=0x44 back=             3 rt=0x14 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x15 sign=0 exp=2 mant=5 v=          3.25 e4m3=0x45 back=          3.25 rt=0x15 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x16 sign=0 exp=2 mant=6 v=           3.5 e4m3=0x46 back=           3.5 rt=0x16 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x17 sign=0 exp=2 mant=7 v=          3.75 e4m3=0x47 back=          3.75 rt=0x17 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x18 sign=0 exp=3 mant=0 v=             4 e4m3=0x48 back=             4 rt=0x18 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x19 sign=0 exp=3 mant=1 v=           4.5 e4m3=0x49 back=           4.5 rt=0x19 nv=1 embed=1 rt_ok=1
+  E2M3 code=0x1a sign=0 exp=3 mant=2 v=             5 e4m3=0x4a back=             5 rt=0x1a nv=1 embed=1 rt_ok=1
+  E2M3 code=0x1b sign=0 exp=3 mant=3 v=           5.5 e4m3=0x4b back=           5.5 rt=0x1b nv=1 embed=1 rt_ok=1
+  E2M3 code=0x1c sign=0 exp=3 mant=4 v=             6 e4m3=0x4c back=             6 rt=0x1c nv=1 embed=1 rt_ok=1
+  E2M3 code=0x1d sign=0 exp=3 mant=5 v=           6.5 e4m3=0x4d back=           6.5 rt=0x1d nv=1 embed=1 rt_ok=1
+  E2M3 code=0x1e sign=0 exp=3 mant=6 v=             7 e4m3=0x4e back=             7 rt=0x1e nv=1 embed=1 rt_ok=1
+  E2M3 code=0x1f sign=0 exp=3 mant=7 v=           7.5 e4m3=0x4f back=           7.5 rt=0x1f nv=1 embed=1 rt_ok=1
+  E2M3 code=0x20 sign=1 exp=0 mant=0 v=            -0 e4m3=0x80 back=            -0 rt=0x20 nv=1 embed=1 rt_ok=1
+EMBED_RESULT fmt=E2M3 codes=64 nonzero_positive_magnitudes=31 distinct_magnitudes_incl_zero=32 min=-7.5 max=7.5 nv_decode_agree=64 exact_embed=64 exact_roundtrip=64 failures=0
+# EMBED PROOF fmt=E3M2 ebits=3 mbits=2 bias=3 maxnorm=28.0000 minnorm=0.2500 mindenorm=0.0625
+  E3M2 code=0x00 sign=0 exp=0 mant=0 v=             0 e4m3=0x00 back=             0 rt=0x00 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x01 sign=0 exp=0 mant=1 v=        0.0625 e4m3=0x18 back=        0.0625 rt=0x01 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x02 sign=0 exp=0 mant=2 v=         0.125 e4m3=0x20 back=         0.125 rt=0x02 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x03 sign=0 exp=0 mant=3 v=        0.1875 e4m3=0x24 back=        0.1875 rt=0x03 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x04 sign=0 exp=1 mant=0 v=          0.25 e4m3=0x28 back=          0.25 rt=0x04 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x05 sign=0 exp=1 mant=1 v=        0.3125 e4m3=0x2a back=        0.3125 rt=0x05 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x06 sign=0 exp=1 mant=2 v=         0.375 e4m3=0x2c back=         0.375 rt=0x06 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x07 sign=0 exp=1 mant=3 v=        0.4375 e4m3=0x2e back=        0.4375 rt=0x07 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x08 sign=0 exp=2 mant=0 v=           0.5 e4m3=0x30 back=           0.5 rt=0x08 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x09 sign=0 exp=2 mant=1 v=         0.625 e4m3=0x32 back=         0.625 rt=0x09 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x0a sign=0 exp=2 mant=2 v=          0.75 e4m3=0x34 back=          0.75 rt=0x0a nv=1 embed=1 rt_ok=1
+  E3M2 code=0x0b sign=0 exp=2 mant=3 v=         0.875 e4m3=0x36 back=         0.875 rt=0x0b nv=1 embed=1 rt_ok=1
+  E3M2 code=0x0c sign=0 exp=3 mant=0 v=             1 e4m3=0x38 back=             1 rt=0x0c nv=1 embed=1 rt_ok=1
+  E3M2 code=0x0d sign=0 exp=3 mant=1 v=          1.25 e4m3=0x3a back=          1.25 rt=0x0d nv=1 embed=1 rt_ok=1
+  E3M2 code=0x0e sign=0 exp=3 mant=2 v=           1.5 e4m3=0x3c back=           1.5 rt=0x0e nv=1 embed=1 rt_ok=1
+  E3M2 code=0x0f sign=0 exp=3 mant=3 v=          1.75 e4m3=0x3e back=          1.75 rt=0x0f nv=1 embed=1 rt_ok=1
+  E3M2 code=0x10 sign=0 exp=4 mant=0 v=             2 e4m3=0x40 back=             2 rt=0x10 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x11 sign=0 exp=4 mant=1 v=           2.5 e4m3=0x42 back=           2.5 rt=0x11 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x12 sign=0 exp=4 mant=2 v=             3 e4m3=0x44 back=             3 rt=0x12 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x13 sign=0 exp=4 mant=3 v=           3.5 e4m3=0x46 back=           3.5 rt=0x13 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x14 sign=0 exp=5 mant=0 v=             4 e4m3=0x48 back=             4 rt=0x14 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x15 sign=0 exp=5 mant=1 v=             5 e4m3=0x4a back=             5 rt=0x15 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x16 sign=0 exp=5 mant=2 v=             6 e4m3=0x4c back=             6 rt=0x16 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x17 sign=0 exp=5 mant=3 v=             7 e4m3=0x4e back=             7 rt=0x17 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x18 sign=0 exp=6 mant=0 v=             8 e4m3=0x50 back=             8 rt=0x18 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x19 sign=0 exp=6 mant=1 v=            10 e4m3=0x52 back=            10 rt=0x19 nv=1 embed=1 rt_ok=1
+  E3M2 code=0x1a sign=0 exp=6 mant=2 v=            12 e4m3=0x54 back=            12 rt=0x1a nv=1 embed=1 rt_ok=1
+  E3M2 code=0x1b sign=0 exp=6 mant=3 v=            14 e4m3=0x56 back=            14 rt=0x1b nv=1 embed=1 rt_ok=1
+  E3M2 code=0x1c sign=0 exp=7 mant=0 v=            16 e4m3=0x58 back=            16 rt=0x1c nv=1 embed=1 rt_ok=1
+  E3M2 code=0x1d sign=0 exp=7 mant=1 v=            20 e4m3=0x5a back=            20 rt=0x1d nv=1 embed=1 rt_ok=1
+  E3M2 code=0x1e sign=0 exp=7 mant=2 v=            24 e4m3=0x5c back=            24 rt=0x1e nv=1 embed=1 rt_ok=1
+  E3M2 code=0x1f sign=0 exp=7 mant=3 v=            28 e4m3=0x5e back=            28 rt=0x1f nv=1 embed=1 rt_ok=1
+  E3M2 code=0x20 sign=1 exp=0 mant=0 v=            -0 e4m3=0x80 back=            -0 rt=0x20 nv=1 embed=1 rt_ok=1
+EMBED_RESULT fmt=E3M2 codes=64 nonzero_positive_magnitudes=31 distinct_magnitudes_incl_zero=32 min=-28 max=28 nv_decode_agree=64 exact_embed=64 exact_roundtrip=64 failures=0
+QUANT_CHECK samples=2000000 fmt=E2M3 mismatches=0 fmt=E3M2 mismatches=0
+EMBED_VERDICT EXACT total_failures=0
+=== tradeoff ===
+# real tensor weights/dory2_l26_v_proj_bf16.f32 n=3145728 absmax=0.271484375 rms=0.0251154253
+# E2M3 vs E3M2 quantization error (same data, scale 1.0 grid domain; RNE, saturating)
+dataset                      fmt        abs_rms    rel_rms      abs_max    rel_max  sat_frac zero_frac
+uniform_-1_1                 E2M3      0.036097   0.062547       0.0625   0.062500  0.000000  0.062501
+uniform_-1_1                 E3M2      0.028541   0.049455       0.0625   0.062500  0.000000  0.031291
+  -> E2M3/E3M2 rel_rms ratio = 1.2647 (E2M3 more precise when < 1)
+uniform_-8_8                 E2M3       0.12626   0.027348      0.49999   0.062499  0.062075  0.007733
+uniform_-8_8                 E3M2        0.2182   0.047263          0.5   0.062500  0.000000  0.003924
+  -> E2M3/E3M2 rel_rms ratio = 0.5786 (E2M3 more precise when < 1)
+uniform_-32_32               E2M3        12.389   0.670088         24.5   0.765625  0.765949  0.001967
+uniform_-32_32               E3M2        1.1236   0.060775       3.9999   0.124998  0.125228  0.000971
+  -> E2M3/E3M2 rel_rms ratio = 11.0258 (E2M3 more precise when < 1)
+gauss_0_1                    E2M3      0.038475   0.038528      0.24213   0.051555  0.000000  0.049898
+gauss_0_1                    E3M2      0.053201   0.053275      0.43019   0.091599  0.000000  0.025023
+  -> E2M3/E3M2 rel_rms ratio = 0.7232 (E2M3 more precise when < 1)
+gauss_0_8                    E2M3        3.3271   0.415685       35.968   0.827460  0.349116  0.006259
+gauss_0_8                    E3M2       0.42624   0.053254       15.468   0.355850  0.000461  0.003161
+  -> E2M3/E3M2 rel_rms ratio = 7.8056 (E2M3 more precise when < 1)
+real_vproj_L26_raw           E2M3      0.024197   0.963429       0.0625   0.230216  0.000000  0.983308
+real_vproj_L26_raw           E3M2      0.017163   0.683373      0.03125   0.115108  0.000000  0.797874
+  -> E2M3/E3M2 rel_rms ratio = 1.4098 (E2M3 more precise when < 1)
+real_vproj_L26_norm_absmax   E2M3      0.035895   0.388009       0.0625   0.062500  0.000000  0.524734
+real_vproj_L26_norm_absmax   E3M2      0.018026   0.194848      0.06205   0.062050  0.000000  0.284544
+  -> E2M3/E3M2 rel_rms ratio = 1.9913 (E2M3 more precise when < 1)
+# SCALE SWEEP on real_vproj_L26 normalized by absmax=0.271484375, multiplied by scale
+scale    fmt      rel_rms      abs_max   rel_max  sat_frac
+1        E2M3    0.388009       0.0625  0.062500  0.000000
+1        E3M2    0.194848    0.0620503  0.062050  0.000000
+2        E2M3    0.194844       0.0625  0.031250  0.000000
+2        E3M2    0.098880     0.124101  0.062050  0.000000
+4        E2M3    0.097472     0.120504  0.030126  0.000000
+4        E3M2    0.062058     0.248201  0.062050  0.000000
+6        E2M3    0.065120     0.248201  0.041367  0.000000
+6        E3M2    0.055861     0.251799  0.041966  0.000000
+8        E2M3    0.049488          0.5  0.062500  0.000001
+8        E3M2    0.054012     0.496403  0.062050  0.000000
+12       E2M3    0.036267          4.5  0.375000  0.000003
+12       E3M2    0.053174     0.503597  0.041966  0.000000
+16       E2M3    0.031810          8.5  0.531250  0.000035
+16       E3M2    0.052824     0.992805  0.062050  0.000000
+24       E2M3    0.038597         16.5  0.687500  0.002061
+24       E3M2    0.052813      1.00719  0.041966  0.000000
+32       E2M3    0.077571         24.5  0.765625  0.015271
+32       E3M2    0.052678            4  0.125000  0.000001
+48       E2M3    0.198203         40.5  0.843750  0.092367
+48       E3M2    0.052919           20  0.416667  0.000004
+64       E2M3    0.312470         56.5  0.882812  0.195771
+64       E3M2    0.053201           36  0.562500  0.000074
+TRADEOFF_DONE
+=== fp6 gemm ===
+# device=NVIDIA Thor cc=11.0 SMs=20 cublasLt=131100 omp_threads=14 load=5.85
+# real weights: n=3145728 normalized by absmax=0.271484375
+RESULT gemm fmt=E2M3 case=synth_U1_256x512x2048            M=256  N=512   K=2048  algos=8 errRMS=2.0953e-03 errMax=3.1250e-02 refRMS=1.5208e+01 relErrRMS=1.3778e-04 errRMS_vs_orig=1.3387e+00 errMax_vs_orig=5.7968e+00 relErrRMS_vs_orig=8.8694e-02 load=5.85
+RESULT gemm fmt=E3M2 case=synth_U1_256x512x2048            M=256  N=512   K=2048  algos=8 errRMS=3.3370e-03 errMax=3.1250e-02 refRMS=1.5166e+01 relErrRMS=2.2003e-04 errRMS_vs_orig=1.0560e+00 errMax_vs_orig=4.8282e+00 relErrRMS_vs_orig=6.9966e-02 load=5.85
+RESULT gemm fmt=E2M3 case=synth_U1_256x1024x4096           M=256  N=1024  K=4096  algos=8 errRMS=4.1822e-03 errMax=3.1250e-02 refRMS=2.1538e+01 relErrRMS=1.9418e-04 errRMS_vs_orig=1.8906e+00 errMax_vs_orig=8.6015e+00 relErrRMS_vs_orig=8.8464e-02 load=5.85
+RESULT gemm fmt=E3M2 case=synth_U1_256x1024x4096           M=256  N=1024  K=4096  algos=8 errRMS=4.6214e-03 errMax=3.1250e-02 refRMS=2.1472e+01 relErrRMS=2.1523e-04 errRMS_vs_orig=1.4937e+00 errMax_vs_orig=7.2932e+00 relErrRMS_vs_orig=6.9891e-02 load=5.86
+RESULT gemm fmt=E2M3 case=synth_U16_256x512x512            M=256  N=512   K=512   algos=8 errRMS=1.8150e-01 errMax=1.6562e+00 refRMS=8.7407e+02 relErrRMS=2.0765e-04 errRMS_vs_orig=1.1475e+03 errMax_vs_orig=4.7642e+03 relErrRMS_vs_orig=5.9614e-01 load=5.86
+RESULT gemm fmt=E3M2 case=synth_U16_256x512x512            M=256  N=512   K=512   algos=8 errRMS=4.0081e-01 errMax=3.0742e+00 refRMS=1.9325e+03 relErrRMS=2.0740e-04 errRMS_vs_orig=1.2921e+02 errMax_vs_orig=5.9028e+02 relErrRMS_vs_orig=6.7125e-02 load=5.86
+RESULT gemm fmt=E2M3 case=real_vproj_L26_M128              M=128  N=1024  K=3072  algos=8 errRMS=0.0000e+00 errMax=0.0000e+00 refRMS=3.1731e+00 relErrRMS=0.0000e+00 errRMS_vs_orig=1.1688e+00 errMax_vs_orig=5.1142e+00 relErrRMS_vs_orig=3.9556e-01 load=5.86
+RESULT gemm fmt=E3M2 case=real_vproj_L26_M128              M=128  N=1024  K=3072  algos=8 errRMS=2.6473e-04 errMax=3.9062e-03 refRMS=3.0158e+00 relErrRMS=8.7782e-05 errRMS_vs_orig=5.9831e-01 errMax_vs_orig=2.8742e+00 relErrRMS_vs_orig=2.0250e-01 load=5.86
+RESULT gemm fmt=E2M3 case=real_vproj_L26_M128_alpha_only   M=128  N=1024  K=3072  algos=8 errRMS=0.0000e+00 errMax=0.0000e+00 refRMS=3.1731e+00 relErrRMS=0.0000e+00 errRMS_vs_orig=1.1688e+00 errMax_vs_orig=5.1142e+00 relErrRMS_vs_orig=3.9556e-01 load=5.86
+RESULT gemm fmt=E3M2 case=real_vproj_L26_M128_alpha_only   M=128  N=1024  K=3072  algos=8 errRMS=2.6473e-04 errMax=3.9062e-03 refRMS=3.0158e+00 relErrRMS=8.7782e-05 errRMS_vs_orig=5.9831e-01 errMax_vs_orig=2.8742e+00 relErrRMS_vs_orig=2.0250e-01 load=5.86
+# bench M=2048 N=2048 K=2048 algos=8 ws=100663296 bytesA=4194304 bytesB=4194304 D_bytes=8388608 (one Fp8Gemm object reused for all 3 modes)
+RESULT scale_path_check M=2048 N=2048 K=2048 scalar1.0_vs_alpha_only_bit_diffs=0 / 4194304
+RESULT bench M=2048 N=2048 K=2048 mode=fp6_e2m3_via_fp8   ms_median=0.05710 tflops=300.9 ms_min=0.05538 ms_max=0.06339 load=5.88
+RESULT bench M=2048 N=2048 K=2048 mode=fp6_e3m2_via_fp8   ms_median=0.05643 tflops=304.5 ms_min=0.05519 ms_max=0.06376 load=5.88
+RESULT bench M=2048 N=2048 K=2048 mode=fp8_native         ms_median=0.05646 tflops=304.3 ms_min=0.05551 ms_max=0.06708 load=5.88
+RESULT bench M=2048 N=2048 K=2048 mode=fp8_native_dup_control ms_median=0.05639 tflops=304.7 ms_min=0.05548 ms_max=0.05842 load=5.88
+RESULT bench_ratio M=2048 N=2048 K=2048 e2m3_via_fp8_over_fp8_native_median=1.0012 [min=0.8749 max=1.1384] e3m2_via_fp8_over_fp8_native_median=0.9985 [min=0.8713 max=1.1447] NULL_CONTROL_dup_native_over_native_median=0.9987 [min=0.8709 max=1.0263] (15 interleaved rounds) load=5.88
+# bench M=4096 N=4096 K=4096 algos=8 ws=100663296 bytesA=16777216 bytesB=16777216 D_bytes=33554432 (one Fp8Gemm object reused for all 3 modes)
+RESULT bench M=4096 N=4096 K=4096 mode=fp6_e2m3_via_fp8   ms_median=0.80476 tflops=170.8 ms_min=0.74953 ms_max=0.95879 load=4.96
+RESULT bench M=4096 N=4096 K=4096 mode=fp6_e3m2_via_fp8   ms_median=0.80230 tflops=171.3 ms_min=0.75566 ms_max=1.16960 load=4.96
+RESULT bench M=4096 N=4096 K=4096 mode=fp8_native         ms_median=1.17982 tflops=116.5 ms_min=0.78325 ms_max=1.49756 load=4.96
+RESULT bench M=4096 N=4096 K=4096 mode=fp8_native_dup_control ms_median=1.17372 tflops=117.1 ms_min=0.80246 ms_max=1.46461 load=4.96
+RESULT bench_ratio M=4096 N=4096 K=4096 e2m3_via_fp8_over_fp8_native_median=0.8098 [min=0.5988 max=1.0011] e3m2_via_fp8_over_fp8_native_median=0.8004 [min=0.5645 max=1.0333] NULL_CONTROL_dup_native_over_native_median=0.9892 [min=0.6169 max=1.8699] (15 interleaved rounds) load=4.96
+FP6_GEMM_DONE
+=== done: loadavg 4.96 7.73 13.62 4/1865 212805 ===

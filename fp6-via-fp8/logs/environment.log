@@ -1,0 +1,6 @@
+=== environment ===
+Linux thor 6.8.12-1029-tegra #1 SMP PREEMPT Thu Nov 12 22:18:33 PST 2026 aarch64 aarch64 aarch64 GNU/Linux
+Cuda compilation tools, release 13.5, V13.5.79
+Build cuda_13.5.r13.5/compiler.39514324_0
+NVIDIA Thor, 595.113, 59, 97 %
+loadavg: 5.97 9.52 15.13 2/1864 212376

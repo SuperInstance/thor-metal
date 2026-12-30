@@ -1,0 +1,21 @@
+=== build ===
+embed_proof.cu(47): warning #177-D: variable "seen" was declared but never referenced
+      bool seen[64] = {false};
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+embed_proof.cu(42): warning #550-D: variable "summary_distinct" was set but never used
+    int summary_distinct[2] = {0, 0};
+        ^
+
+embed_proof.cu(47): warning #177-D: variable "seen" was declared but never referenced
+      bool seen[64] = {false};
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+embed_proof.cu(42): warning #550-D: variable "summary_distinct" was set but never used
+    int summary_distinct[2] = {0, 0};
+        ^
+
