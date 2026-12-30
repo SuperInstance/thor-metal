@@ -1,0 +1,24 @@
+{
+ "machine": "unoq-board-1",
+ "python": "3.13.5",
+ "M": 8,
+ "N": 512,
+ "K": 3072,
+ "gscale_bits": "0x38d86186",
+ "sha256_D_gpu": "5a0fa4040a4f96b4e2db98839f73c28f2b7cfcbc801160b5382fb4aaac0f838f",
+ "sha256_D_exact": "296de0d00a2a55dc05d673c07d312da007ce1756a2b716ff556dfd35dff222a7",
+ "outputs": 4096,
+ "bit_mismatches": 1,
+ "max_ulp_fp16": 1,
+ "mean_ulp": 0.000244140625,
+ "witnesses": [
+  {
+   "m": 1,
+   "n": 99,
+   "gpu": -0.1148681640625,
+   "exact": -0.11480712890625,
+   "ulps": 1
+  }
+ ],
+ "wall_s": 10.6
+}

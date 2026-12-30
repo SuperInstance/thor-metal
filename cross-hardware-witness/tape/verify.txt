@@ -1,0 +1,4 @@
+tape:     tape/xhw-tape.jsonl
+records:  3
+head:     bff72288e0617080fc0f1e0bec32a9270dbf333680475bf1914f16e4f6a946ae
+verified: YES
