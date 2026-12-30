@@ -1,0 +1,54 @@
+{
+  "gpu_stdout": "# device=NVIDIA Thor cc=11.0 SMPs=20 cublasLt=131100 load=13.1\n# weight=/home/caseydigennaro/fleet-handoff/data/nvfp4-gemm-dory2/weights/q_proj_L0 N=512 K=3072 global_scale=1.031785e-04 M=8\nRESULT gemv M=8 N=512 K=3072 out=/home/caseydigennaro/fleet-handoff/data/consensus-voting/gpu_y.f32 load=13.1",
+  "n_seeds": 4,
+  "sign": {
+    "n": 2048,
+    "cpu_flip_vs_anchor": 65,
+    "gpu_flip_vs_anchor": 65,
+    "cpu_gpu_agree": 2048,
+    "cpu_gpu_agreement_rate": 1.0
+  },
+  "order": {
+    "n": 2044,
+    "cpu_flip_vs_anchor": 64,
+    "gpu_flip_vs_anchor": 64,
+    "cpu_gpu_agree": 2044,
+    "cpu_gpu_agreement_rate": 1.0
+  },
+  "argmax": [
+    {
+      "seed": 0,
+      "anchor": 283,
+      "cpu_nvfp4": 283,
+      "gpu_nvfp4": 283,
+      "cpu_correct": true,
+      "gpu_correct": true
+    },
+    {
+      "seed": 1,
+      "anchor": 115,
+      "cpu_nvfp4": 115,
+      "gpu_nvfp4": 115,
+      "cpu_correct": true,
+      "gpu_correct": true
+    },
+    {
+      "seed": 2,
+      "anchor": 175,
+      "cpu_nvfp4": 175,
+      "gpu_nvfp4": 175,
+      "cpu_correct": true,
+      "gpu_correct": true
+    },
+    {
+      "seed": 3,
+      "anchor": 261,
+      "cpu_nvfp4": 261,
+      "gpu_nvfp4": 261,
+      "cpu_correct": true,
+      "gpu_correct": true
+    }
+  ],
+  "max_abs_y_diff_cpu_gpu": 0.0018215179443359375,
+  "max_abs_y_diff_gpu_anchor": 0.49081233118823486
+}

@@ -1,0 +1,10 @@
+claim_class,n,fragile,fragile_rate,consensus_disagrees_with_anchor,majority_wrong_rate,ties,n_tag_known_fragile,n_tag_known_robust
+evalue_null_down,128,4,0.03125,4,0.03125,0,0,128
+evalue_null_nearest,160,5,0.03125,0,0.0,0,0,0
+evalue_null_up,160,76,0.475,1,0.00625,0,160,0
+evalue_power_down,150,42,0.28,37,0.24666666666666667,17,0,150
+evalue_power_nearest,250,67,0.268,0,0.0,0,0,0
+gemm_argmax,4,1,0.25,0,0.0,0,0,0
+gemm_order,2044,108,0.05283757338551859,6,0.0029354207436399216,6,0,0
+gemm_sign,2048,114,0.0556640625,8,0.00390625,7,0,0
+ph_identity,119,105,0.8823529411764706,104,0.8739495798319328,16,91,14

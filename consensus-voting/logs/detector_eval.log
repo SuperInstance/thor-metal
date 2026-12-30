@@ -1,0 +1,116 @@
+=== claim class fragility ===
+evalue_null_down       n=  128 fragile=   4 (  3.1%) majority_wrong=   4
+evalue_null_nearest    n=  160 fragile=   5 (  3.1%) majority_wrong=   0
+evalue_null_up         n=  160 fragile=  76 ( 47.5%) majority_wrong=   1
+evalue_power_down      n=  150 fragile=  42 ( 28.0%) majority_wrong=  37
+evalue_power_nearest   n=  250 fragile=  67 ( 26.8%) majority_wrong=   0
+gemm_argmax            n=    4 fragile=   1 ( 25.0%) majority_wrong=   0
+gemm_order             n= 2044 fragile= 108 (  5.3%) majority_wrong=   6
+gemm_sign              n= 2048 fragile= 114 (  5.6%) majority_wrong=   8
+ph_identity            n=  119 fragile= 105 ( 88.2%) majority_wrong= 104
+
+=== dissent ranking (overall) ===
+nvfp4      dissent=  415 (  8.2%)
+fp6_e3m2   dissent=  236 (  4.7%)
+fp8_e4m3   dissent=  200 (  4.0%)
+fp6_e2m3   dissent=  197 (  3.9%)
+fp64       dissent=   19 (  0.4%)
+fp32       dissent=   18 (  0.4%)
+
+=== PH controls ===
+{
+ "n_claims": 119,
+ "fragile": 105,
+ "known_fragile_controls_clean_flips": 91,
+ "detected_known_fragile": 91,
+ "known_robust_controls_all_votes_Ph": 14,
+ "false_alarms_known_robust": 0,
+ "fragile_unwitnessed_overflow_or_degenerate": 14,
+ "detected_unwitnessed": 14,
+ "all_precisions_agree_claims": 14,
+ "consensus_ph_correct": 15,
+ "consensus_ph_wrong": 104,
+ "detection_rate_known_fragile": 1.0,
+ "false_alarm_rate_known_robust": 0.0
+}
+
+=== PH LOPO ===
+fp64       det=1.0 far=0.86 tp=19 fp=86 fn=0 tn=14
+fp32       det=1.0 far=0.8613861386138614 tp=18 fp=87 fn=0 tn=14
+fp8_e4m3   det=1.0 far=0.3 tp=99 fp=6 fn=0 tn=14
+fp6_e2m3   det=1.0 far=0.391304347826087 tp=96 fp=9 fn=0 tn=14
+fp6_e3m2   det=1.0 far=0.3333333333333333 tp=98 fp=7 fn=0 tn=14
+nvfp4      det=0.9904761904761905 far=0.0 tp=104 fp=0 fn=1 tn=14
+ALL        det=0.9977011494252873 far=0.6989247311827957 tp=434 fp=195 fn=1 tn=84
+
+=== GEMM (ALL) ===
+{
+ "n": 4096,
+ "fragile": 223,
+ "fragile_rate": 0.054443359375,
+ "median_margin_fragile": 0.07778060946993205,
+ "median_margin_robust": 1.1024261843209486,
+ "median_margin_ratio_fragile": 0.43936093138979926,
+ "median_margin_ratio_robust": 7.341123417519191,
+ "n_margin_ratio_lt1": 335,
+ "n_margin_ratio_gt1_provably_robust": 3761,
+ "false_alarms_on_margin_gt1": 0,
+ "margin_predictor": {
+  "tp": 223,
+  "fp": 112,
+  "fn": 0,
+  "tn": 3761,
+  "detection_rate": 1.0,
+  "false_alarm_rate": 0.028918151303898788,
+  "precision": 0.6656716417910448,
+  "accuracy": 0.97265625,
+  "n_pos": 223,
+  "n_neg": 3873,
+  "predictor": "margin_ratio<1"
+ },
+ "auc_neg_margin_ratio": 0.9901433287135614
+}
+
+=== GEMM LOPO (ALL_GEMM) ===
+fp32       det=None far=0.054443359375 prec=0.0 tp=0 fp=223 fn=0 tn=3873
+fp8_e4m3   det=0.5319148936170213 far=0.04346752284514695 prec=0.12437810945273632 tp=25 fp=176 fn=22 tn=3873
+fp6_e2m3   det=0.782608695652174 far=0.0437037037037037 prec=0.16901408450704225 tp=36 fp=177 fn=10 tn=3873
+fp6_e3m2   det=0.4457831325301205 far=0.0348866184899078 prec=0.20903954802259886 tp=37 fp=140 fn=46 tn=3873
+nvfp4      det=0.3953488372093023 far=0.023695487774136628 prec=0.35172413793103446 tp=51 fp=94 fn=78 tn=3873
+ALL        det=0.4885245901639344 far=0.04014869888475837 prec=0.1553701772679875 tp=149 fp=810 fn=156 tn=19365
+
+=== e-value ===
+{
+ "n_claims": 848,
+ "fragile": 194,
+ "simulator_validation": 1.0,
+ "known_fragile_controls": {
+  "definition": "null claims (policy=up) where #2 lethal config log-nvfp4-up crosses by N",
+  "n": 80,
+  "detected": 76,
+  "detection_rate": 0.95,
+  "anchor_also_crossed_n": 4,
+  "anchor_not_crossed_n": 76,
+  "detected_when_anchor_not_crossed": 76
+ },
+ "known_robust_controls": {
+  "definition": "null claims (policy=down), anchor FP64 does not cross by N (#2: downward rounding never inflated type-I)",
+  "n": 124,
+  "false_alarms": 0,
+  "false_alarm_rate": 0.0
+ },
+ "nearest_null_anchor_not_crossed": {
+  "n": 156,
+  "flagged": 1,
+  "rate": 0.00641025641025641
+ }
+}
+
+=== e-value LOPO (ALL_EVALUE) ===
+fp64       det=None far=0.22877358490566038 prec=0.0 tp=0 fp=194 fn=0 tn=654
+fp32       det=None far=0.22877358490566038 prec=0.0 tp=0 fp=194 fn=0 tn=654
+fp8_e4m3   det=1.0 far=0.17632241813602015 prec=0.27835051546391754 tp=54 fp=140 fn=0 tn=654
+fp6_e2m3   det=1.0 far=0.17528373266078184 prec=0.28350515463917525 tp=55 fp=139 fn=0 tn=654
+fp6_e3m2   det=1.0 far=0.17528373266078184 prec=0.28350515463917525 tp=55 fp=139 fn=0 tn=654
+nvfp4      det=0.39226519337016574 far=0.019490254872563718 prec=0.8452380952380952 tp=71 fp=13 fn=110 tn=654
+ALL        det=0.6811594202898551 far=0.17267552182163187 prec=0.22296015180265655 tp=235 fp=819 fn=110 tn=3924

@@ -1,0 +1,18 @@
+{
+  "n_claims": 5063,
+  "by_class": {
+    "ph_identity": 119,
+    "gemm_sign": 2048,
+    "gemm_order": 2044,
+    "gemm_argmax": 4,
+    "evalue_null_nearest": 160,
+    "evalue_null_down": 128,
+    "evalue_null_up": 160,
+    "evalue_power_nearest": 250,
+    "evalue_power_down": 150
+  },
+  "fragile_total": 522,
+  "elapsed_s": 4.702,
+  "gpu": "Field \"load\" is not a valid field to query."
+}
+wrote certificates.json, certificates.csv, votes_long.csv
